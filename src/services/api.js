@@ -5,6 +5,7 @@ export const ENDPOINTS = {
   quantidades: `${API_BASE_URL}/quantidades/`,
   contatos: `${API_BASE_URL}/contatos/`,
   proximasMissas: `${API_BASE_URL}/celebracoes/missas_proximas_por_perto/`,
+  celebracoes: `${API_BASE_URL}/celebracoes/`,
   igrejas: `${API_BASE_URL}/igrejas/`,
   sacerdotes: `${API_BASE_URL}/clerigos/`,
   santoDoDia: `${API_BASE_URL}/santo-do-dia/`,
@@ -493,5 +494,110 @@ export async function getSacerdotePorSlug(slug) {
   } catch (error) {
     console.error(`Erro na requisição do sacerdote ${slug}:`, error);
     return null;
+  }
+}
+
+
+export async function getCelebracoes({
+  page = 1,
+  dia = "",
+  categoria = "",
+  bairro = "",
+  horario_inicio = "",
+  lat = null,
+  lng = null,
+} = {}) {
+  try {
+    const params = new URLSearchParams();
+
+    if (page && Number(page) > 1) {
+      params.set("page", String(page));
+    }
+    if (dia) {
+      params.set("dia", dia);
+    }
+    if (categoria) {
+      params.set("categoria", categoria);
+    }
+    if (bairro) {
+      params.set("bairro", bairro);
+    }
+    if (horario_inicio) {
+      params.set("horario_inicio", horario_inicio);
+    }
+    if (lat !== null && lng !== null) {
+      params.set("lat", String(lat));
+      params.set("lng", String(lng));
+    }
+
+    const queryString = params.toString();
+    const url = queryString
+      ? `${ENDPOINTS.celebracoes}?${queryString}`
+      : ENDPOINTS.celebracoes;
+
+    const response = await fetch(url, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      // Cache curto (2 min) pois depende de horário e data atual
+      next: { revalidate: 120 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erro ao buscar celebrações: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return {
+      count: data?.count ?? 0,
+      total_pages: data?.total_pages ?? 1,
+      current_page: data?.current_page ?? (Number(page) || 1),
+      next: data?.next ?? null,
+      previous: data?.previous ?? null,
+      filtros_aplicados: data?.filtros_aplicados ?? {
+        dia: "",
+        categoria: "",
+        bairro: "",
+        horario_inicio: "",
+        possui_localizacao: false,
+        latitude: null,
+        longitude: null,
+        data_referencia: null,
+        hoje: null,
+      },
+      opcoes_filtros: data?.opcoes_filtros ?? {
+        dias: [],
+        categorias: [],
+        bairros: [],
+      },
+      results: Array.isArray(data?.results) ? data.results : [],
+      erro: null,
+    };
+  } catch (error) {
+    console.error("Erro na requisição de celebrações:", error);
+    return {
+      count: 0,
+      total_pages: 1,
+      current_page: 1,
+      next: null,
+      previous: null,
+      filtros_aplicados: {
+        dia: "",
+        categoria: "",
+        bairro: "",
+        horario_inicio: "",
+        possui_localizacao: false,
+        latitude: null,
+        longitude: null,
+        data_referencia: null,
+        hoje: null,
+      },
+      opcoes_filtros: {
+        dias: [],
+        categorias: [],
+        bairros: [],
+      },
+      results: [],
+      erro: "Não foi possível carregar as celebrações no momento.",
+    };
   }
 }
