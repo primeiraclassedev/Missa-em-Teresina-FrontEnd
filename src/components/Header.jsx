@@ -25,7 +25,7 @@ export default function Header() {
         <div className="logo">
           <Link href="/" onClick={closeMenu}>
             <img
-              src="/img/logo_missa_em_teresina.png"
+              src="/img/logo/missaemteresina.svg"
               width={543}
               height={210}
               alt="Logo Missa em Teresina"
