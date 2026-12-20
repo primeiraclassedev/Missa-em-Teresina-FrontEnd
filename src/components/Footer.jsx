@@ -19,9 +19,9 @@ export default function Footer() {
           <h4 style={{ color: "white" }}>Links Rápidos</h4>
           <ul>
             <li><Link href="/">Início</Link></li>
-            <li><Link href="/missa-hoje/">Missas de hoje em Teresina</Link></li>
-            <li><Link href="/missa-domingo/">Missas de domingo</Link></li>
-            <li><Link href="/confissao/">Horários de confissão</Link></li>
+            <li><Link href="/celebracoes/?categoria=missa">Missas de hoje em Teresina</Link></li>
+            <li><Link href="/celebracoes/?lat=&lng=&dia=domingo&horario_inicio=&bairro=&categoria=missa">Missas de domingo</Link></li>
+            <li><Link href="/celebracoes/?categoria=confissao">Horários de confissão</Link></li>
             <li><Link href="/igrejas/">Igrejas em Teresina</Link></li>
             <li><Link href="/celebracoes/">Celebrações</Link></li>
             <li><Link href="/noticias/">Notícias</Link></li>
