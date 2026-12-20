@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Missa em Teresina — Front-End
 
-## Getting Started
+Front-end em **Next.js** do [Missa em Teresina](https://missaemteresina.com.br), plataforma gratuita e voluntária que ajuda fiéis católicos a encontrar igrejas, horários de missas e celebrações, sacerdotes e conteúdo de espiritualidade em Teresina (PI).
 
-First, run the development server:
+Este repositório contém **apenas a interface**. Os dados de igrejas, celebrações, sacerdotes e santo do dia vêm da API REST do back-end Django (repositório `Missa-em-Teresina-V2`), publicada em `https://missaemteresina.com.br/api`. Notícias vêm da API pública do WordPress da Arquidiocese de Teresina e a liturgia diária de uma API externa (ver [Integrações](#integrações-e-endpoints)).
+
+> Documento de produto: ver [`prd.md`](./prd.md).
+
+## Stack
+
+| Item | Versão / observação |
+|---|---|
+| Next.js | 16.5.3 (App Router, `src/app`) |
+| React / React DOM | 19.3.1 |
+| Linguagem | JavaScript (sem TypeScript), alias `@/` → `src/` (`jsconfig.json`) |
+| Estilos | CSS puro: `globals.css` + um CSS por página/seção e CSS Modules na home (`page.module.css`). Sem Tailwind |
+| Fontes | Playfair Display (títulos) e Inter (texto), via `next/font/google` |
+| Ícones | Font Awesome 7.3 via CDN (cdnjs), carregado no `layout.js` |
+| Lint | ESLint 10 + `eslint-config-next` |
+| Config Next | `cacheComponents`, `partialPrefetching` e `reactCompiler` ligados em `next.config.mjs` |
+
+Identidade visual (variáveis em `src/app/globals.css`): azul-noite `#0C2036` (`--primary`), azul `#1E3A5F` (`--secondary`), azul de apoio `#4D7FB8`, dourado `#D4A72C` (`--accent`), creme `#F4F1E8` (`--bg-light`).
+
+## Como rodar
+
+Pré-requisito: Node.js compatível com Next 16 (20.9+).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Variável de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A URL base da API é configurável. Sem ela, o padrão é a API de produção:
 
-## Learn More
+```bash
+# .env.local
+NEXT_PUBLIC_API_URL=https://missaemteresina.com.br/api
+```
 
-To learn more about Next.js, take a look at the following resources:
+Para desenvolver contra o Django local, aponte para ele (ex.: `http://localhost:8000/api`) e garanta que o back-end permita CORS para `http://localhost:3000`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run start` | Sobe o build de produção |
+| `npm run lint` | ESLint |
 
-## Deploy on Vercel
+## Estrutura de pastas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+public/
+  img/                  logo (PNG/SVG) e imagem de São Carlos Acutis
+  manifest.json         manifesto PWA (ver observação abaixo)
+  service-worker.js     service worker (ver observação abaixo)
+src/
+  app/                  rotas (App Router) — uma pasta por página,
+                        cada uma com page.js e seu CSS
+    page.js             home
+    igrejas/            lista e detalhe [slug]
+    celebracoes/        lista com filtros
+    sacerdotes/         lista e detalhe [slug]
+    noticias/           lista e detalhe [id]
+    liturgia/           liturgia diária
+    santo-do-dia/       santo do dia
+    oracoes/            lista e detalhe [slug] (dados locais)
+    exame-de-consciencia/
+    quem-somos/
+    contato/
+    layout.js           header, footer, fontes, metadata global, PWA
+    globals.css         variáveis de identidade e estilos globais
+  components/           componentes por área (igrejas/, celebracoes/,
+                        sacerdotes/, noticias/, liturgia/, oracoes/,
+                        exame/, contato/, santo/) + Header, Footer, Hero,
+                        ProximasMissas, AutoLocation, RegisterSW etc.
+  services/
+    api.js              camada única de acesso às APIs (fetch + cache)
+    oracoes.js          acesso aos dados locais de orações
+  data/
+    oracoes.json        118 orações (4 categorias)
+    exameData.js        perguntas do exame de consciência por mandamento
+  utils/
+    formatarMissa.js    mapeia celebração da API para o card da home
+    formatarData.js     formatação de datas
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rotas / páginas
+
+| Rota | O que faz | Fonte de dados |
+|---|---|---|
+| `/` | Hero, atalhos, próximas missas, seção sobre com quantidades, contato | API Django (`celebracoes/missas_proximas_por_perto/`, `quantidades/`) |
+| `/igrejas` | Busca por nome, ordenação por proximidade (geolocalização), paginação | `GET /api/igrejas/?page=&search=&latitude=&longitude=` |
+| `/igrejas/[slug]` | Detalhe da igreja e suas celebrações, compartilhar | `GET /api/igrejas/<slug>/` e `/api/igrejas/<slug>/celebracoes/` |
+| `/celebracoes` | Filtros por dia, categoria, bairro e horário; geolocalização; paginação | `GET /api/celebracoes/?page=&dia=&categoria=&bairro=&horario_inicio=&lat=&lng=` |
+| `/sacerdotes` | Busca e paginação de clérigos | `GET /api/clerigos/?page=&q=` |
+| `/sacerdotes/[slug]` | Perfil do sacerdote, compartilhar, JSON-LD | `GET /api/clerigos/<slug>/` |
+| `/noticias` | Últimas 12 notícias da Arquidiocese | WordPress REST da Arquidiocese |
+| `/noticias/[id]` | Matéria completa | WordPress REST (`posts/<id>`) |
+| `/liturgia` | Liturgia do dia ou de data escolhida (`?data=AAAA-MM-DD`) | API externa de liturgia |
+| `/santo-do-dia` | Santo do dia ou de data escolhida | `GET /api/santo-do-dia/` e `/api/santo-do-dia/<data>/` |
+| `/oracoes` | Lista com filtro por categoria e paginação (9/página) | `src/data/oracoes.json` (local) |
+| `/oracoes/[slug]` | Texto completo da oração | `src/data/oracoes.json` (local) |
+| `/exame-de-consciencia` | Exame interativo por mandamentos, gera roteiro de confissão e compartilhamento | `src/data/exameData.js` (local) |
+| `/quem-somos` | Página institucional | Estático |
+| `/contato` | Formulário de contato (nome, e-mail, telefone, mensagem) | `POST /api/contatos/` |
+
+## Integrações e endpoints
+
+Toda a comunicação fica em `src/services/api.js`. Base configurável por `NEXT_PUBLIC_API_URL` (padrão `https://missaemteresina.com.br/api`).
+
+**API Django (Missa em Teresina)**
+
+| Endpoint | Uso | Cache (`revalidate`) |
+|---|---|---|
+| `GET /quantidades/` | Números da home (igrejas, celebrações, sacerdotes) | 3600s |
+| `GET /celebracoes/missas_proximas_por_perto/` | Próximas missas da home (espera `{ resultados: [...] }`) | 300s |
+| `GET /igrejas/` (+ `page`, `search`, `latitude`, `longitude`) | Lista/busca de igrejas (paginado DRF: `count`, `next`, `previous`, `results`) | 300s |
+| `GET /igrejas/<slug>/` | Detalhe da igreja | 600s |
+| `GET /igrejas/<slug>/celebracoes/` | Celebrações da igreja (lista) | 600s |
+| `GET /celebracoes/` (+ filtros) | Lista de celebrações com `opcoes_filtros` e `filtros_aplicados` | 120s |
+| `GET /clerigos/` (+ `page`, `q`) | Lista/busca de sacerdotes | 300s |
+| `GET /clerigos/<slug>/` | Perfil do sacerdote | 600s |
+| `GET /santo-do-dia/` e `/santo-do-dia/<data>/` | Santo do dia | 3600s |
+| `POST /contatos/` | Formulário de contato | — |
+
+**APIs externas**
+
+| API | Uso | Cache |
+|---|---|---|
+| `https://arquidiocesedeteresina.org.br/wp-json/wp/v2/posts` | Notícias (`per_page`, `_embed`); detalhe em `posts/<id>` | 600s |
+| `https://liturgia.up.railway.app/v2/` | Liturgia diária (`?dia=&mes=&ano=`) | 3600s |
+
+**Comportamento em falha (fallbacks no código):** `quantidades` retorna valores fixos (246 igrejas, 951 celebrações, 100 sacerdotes); listas retornam vazias com mensagem de erro amigável; detalhe inexistente (404) vira página “não encontrado”; liturgia/santo retornam `null` e a página mostra estado vazio. O formulário de contato exibe o erro real retornado pela API (formato DRF).
+
+**Mídia:** imagens relativas retornadas pela API são prefixadas com `https://missaemteresina.com.br` (constante `MEDIA_BASE_URL` repetida em alguns componentes/utils).
+
+## PWA
+
+O `layout.js` declara `manifest: "/manifest.json"`, `appleWebApp` e ícones, e o componente `RegisterSW` registra `/service-worker.js` no carregamento da página.
+
+> ⚠️ **Estado atual:** `public/manifest.json` e `public/service-worker.js` estão **vazios (0 bytes)** neste repositório, e os favicons referenciados no `layout.js` (`/img/logo/favicon32x32.png`, `favicon192x192.png`, `favicon180x180.png`) não existem em `public/img/logo/` (só há `missaemteresina.svg`). Para o PWA funcionar de fato, é preciso preencher o manifesto, implementar o service worker e adicionar os ícones.
+
+## SEO
+
+Metadata completa (title, description, canonical, Open Graph e Twitter Card em pt-BR) no layout e nas páginas; `generateMetadata` dinâmico nos detalhes (igreja, sacerdote, notícia, oração); JSON-LD no perfil do sacerdote; verificação do Google Search Console no layout. As URLs canônicas apontam para `https://missaemteresina.com.br` com barra final, preservando o padrão do site atual.
+
+## Deploy
+
+Qualquer hospedagem com suporte a Next.js (Vercel, Netlify ou servidor Node próprio):
+
+1. `npm run build` e `npm run start` (ou o preset Next.js da plataforma).
+2. Definir `NEXT_PUBLIC_API_URL` no ambiente, se for diferente do padrão de produção.
+3. Garantir que a API Django aceite requisições do domínio do front (CORS) — as chamadas de leitura acontecem no servidor (Server Components), mas o `POST /contatos/` sai do navegador.
+
+## Relação com o back-end
+
+- **Back-end:** repositório `primeiraclassedev/Missa-em-Teresina-V2` (Django + Django REST Framework), que também mantém o site atual e o painel administrativo onde igrejas, celebrações e clérigos são cadastrados.
+- Este front **não** tem banco de dados nem autenticação: é só apresentação + consumo de API.
+- Mudanças de contrato da API (nomes de campos/endpoints) precisam ser refletidas em `src/services/api.js` e nos componentes que consomem os dados.
+
+## Contribuindo
+
+1. Crie uma branch a partir da principal.
+2. Rode `npm run lint` antes de abrir o PR.
+3. Mantenha a identidade visual (variáveis de `globals.css`) e os textos em pt-BR.
+4. Não invente dados: se um endpoint não existe no back-end, combine a criação dele antes de consumir no front.
