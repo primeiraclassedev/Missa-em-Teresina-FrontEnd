@@ -8,19 +8,19 @@ export default function Hero() {
           <span className="tagline">Sua jornada de fé começa aqui</span>
           <h1>Encontre a missa mais próxima de você</h1>
           <p>
-            Conecte-se com sua fé. Localize igrejas, horários de celebrações e
+            Conecte-se com sua fé. Veja os horários de missa em Teresina hoje, localize igrejas e celebrações e
             comunidades em toda a capital piauiense com clareza e agilidade.
           </p>
 
           <div className="hero-btns">
             <Link
-              href="/celebracoes?categoria=missa"
+              href="/missa-hoje/"
               className="btn btn-gold btn-large"
             >
               Buscar Missas
             </Link>
-            <Link href="/quem-somos" className="btn btn-outline">
-              Quem Somos
+            <Link href="/missa-domingo/" className="btn btn-outline">
+              Missas de domingo
             </Link>
           </div>
         </div>

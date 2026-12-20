@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-function montarHref(page, filtros) {
+function montarHref(page, filtros, basePath = "/celebracoes") {
   const params = new URLSearchParams();
   if (page > 1) params.set("page", String(page));
   if (filtros?.dia) params.set("dia", filtros.dia);
@@ -14,7 +14,7 @@ function montarHref(page, filtros) {
     params.set("lng", String(filtros.longitude));
   }
   const qs = params.toString();
-  return qs ? `/celebracoes?${qs}` : "/celebracoes";
+  return qs ? `${basePath}?${qs}` : `${basePath}/`;
 }
 
 export default function CelebracoesPaginacao({
@@ -23,6 +23,7 @@ export default function CelebracoesPaginacao({
   temAnterior,
   temProxima,
   filtros,
+  basePath = "/celebracoes",
 }) {
   if (totalPaginas <= 1) return null;
 
@@ -33,7 +34,7 @@ export default function CelebracoesPaginacao({
           <>
             <li className="paginacao-item">
               <Link
-                href={montarHref(1, filtros)}
+                href={montarHref(1, filtros, basePath)}
                 className="paginacao-link"
                 aria-label="Primeira página"
               >
@@ -42,7 +43,7 @@ export default function CelebracoesPaginacao({
             </li>
             <li className="paginacao-item">
               <Link
-                href={montarHref(paginaAtual - 1, filtros)}
+                href={montarHref(paginaAtual - 1, filtros, basePath)}
                 className="paginacao-link"
                 aria-label="Página anterior"
               >
@@ -62,7 +63,7 @@ export default function CelebracoesPaginacao({
           <>
             <li className="paginacao-item">
               <Link
-                href={montarHref(paginaAtual + 1, filtros)}
+                href={montarHref(paginaAtual + 1, filtros, basePath)}
                 className="paginacao-link"
                 aria-label="Próxima página"
               >
@@ -71,7 +72,7 @@ export default function CelebracoesPaginacao({
             </li>
             <li className="paginacao-item">
               <Link
-                href={montarHref(totalPaginas, filtros)}
+                href={montarHref(totalPaginas, filtros, basePath)}
                 className="paginacao-link"
                 aria-label="Última página"
               >

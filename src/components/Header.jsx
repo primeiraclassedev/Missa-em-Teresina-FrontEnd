@@ -25,7 +25,9 @@ export default function Header() {
         <div className="logo">
           <Link href="/" onClick={closeMenu}>
             <img
-              src="/img/logo/missaemteresina.svg"
+              src="/img/logo_missa_em_teresina.png"
+              width={543}
+              height={210}
               alt="Logo Missa em Teresina"
               className="logo-image"
             />
@@ -47,20 +49,20 @@ export default function Header() {
         <nav className={`nav-menu ${menuOpen ? "active" : ""}`}>
           <ul>
             <li>
-              <Link href="/noticias" onClick={closeMenu}>Notícias</Link>
+              <Link href="/missa-hoje/" onClick={closeMenu}>Missa Hoje</Link>
             </li>
             <li>
-              <Link href="/igrejas" onClick={closeMenu}>Igrejas</Link>
+              <Link href="/igrejas/" onClick={closeMenu}>Igrejas</Link>
             </li>
             <li>
-              <Link href="/celebracoes" onClick={closeMenu}>Celebrações</Link>
+              <Link href="/celebracoes/" onClick={closeMenu}>Celebrações</Link>
             </li>
             <li>
-              <Link href="/contato" onClick={closeMenu}>Contato</Link>
+              <Link href="/noticias/" onClick={closeMenu}>Notícias</Link>
             </li>
           </ul>
           <Link
-            href="/celebracoes?categoria=missa"
+            href="/missa-hoje/"
             className="btn btn-gold"
             onClick={closeMenu}
           >
