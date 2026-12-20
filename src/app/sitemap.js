@@ -34,6 +34,7 @@ export default async function sitemap() {
     ["", 1, "daily"], ["missa-hoje", 0.95, "daily"],
     ["missa-domingo", 0.9, "weekly"], ["confissao", 0.9, "weekly"],
     ["igrejas", 0.9, "daily"], ["celebracoes", 0.85, "daily"],
+    ["sacerdotes", 0.7, "weekly"],
     ["liturgia", 0.8, "daily"], ["santo-do-dia", 0.8, "daily"],
     ["oracoes", 0.7, "weekly"], ["exame-de-consciencia", 0.8, "monthly"],
     ["quem-somos", 0.5, "monthly"], ["contato", 0.5, "monthly"],

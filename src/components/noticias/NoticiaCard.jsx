@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-const IMAGEM_PADRAO_NOTICIA = "/img/igreja-placeholder.jpg";
+const IMAGEM_PADRAO_NOTICIA = "/img/igreja-placeholder.webp";
 
 export default function NoticiaCard({ noticia }) {
   function handleImageError(event) {

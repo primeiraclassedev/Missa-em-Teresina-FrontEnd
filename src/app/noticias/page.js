@@ -17,6 +17,8 @@ export const metadata = {
   alternates: {
     canonical: "https://missaemteresina.com.br/noticias/",
   },
+  // Notícias republicadas da Arquidiocese: fora do índice, links seguidos.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",

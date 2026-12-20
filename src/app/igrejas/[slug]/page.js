@@ -135,16 +135,6 @@ function IgrejaFallback() {
   );
 }
 
-const DIAS_SCHEMA = {
-  domingo: "Sunday",
-  segunda: "Monday",
-  terca: "Tuesday",
-  quarta: "Wednesday",
-  quinta: "Thursday",
-  sexta: "Friday",
-  sabado: "Saturday",
-};
-
 async function IgrejaConteudo({ params }) {
   const { slug } = await params;
 
@@ -180,16 +170,8 @@ async function IgrejaConteudo({ params }) {
       igreja.site
   );
 
-  // OpeningHoursSpecification para o JSON-LD
-  const openingHoursSpecification = celebracoes
-    .filter((c) => c.dia && DIAS_SCHEMA[c.dia] && c.horario_inicio && c.horario_fim)
-    .map((c) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: DIAS_SCHEMA[c.dia],
-      opens: c.horario_inicio,
-      closes: c.horario_fim,
-    }));
-
+  // Sem openingHoursSpecification: horário de missa não é horário de
+  // funcionamento do local (semanticamente incorreto no schema).
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "PlaceOfWorship",
@@ -214,7 +196,6 @@ async function IgrejaConteudo({ params }) {
         }
       : {}),
     ...(igreja.telefone ? { telephone: igreja.telefone } : {}),
-    ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
   };
 
   const heroStyle = imagemUrl
