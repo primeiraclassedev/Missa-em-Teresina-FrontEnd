@@ -27,7 +27,7 @@ export const metadata = {
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/static/img/logo/logo_1200x630.png",
+        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -41,7 +41,7 @@ export const metadata = {
     description:
       "Confira as últimas notícias da Arquidiocese de Teresina, informações sobre eventos, celebrações e atividades da comunidade católica.",
     images: [
-      "https://missaemteresina.com.br/static/img/logo/logo_1200x630.png",
+      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
     ],
   },
 };

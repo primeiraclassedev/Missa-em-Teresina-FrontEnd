@@ -14,6 +14,7 @@ export async function generateMetadata({ params }) {
     return {
       title: "Notícia não encontrada - Missa em Teresina",
       description: DESCRICAO_PADRAO,
+      robots: { index: false, follow: true },
     };
   }
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }) {
   const canonicalUrl = `https://missaemteresina.com.br/noticias/${noticia.id}/`;
   const imagemOg =
     noticia.imagem ||
-    "https://missaemteresina.com.br/static/img/logo/logo_1200x630.png";
+    "https://missaemteresina.com.br/img/logo/logo_1200x630.png";
 
   return {
     title: `${tituloLimpo} - Missa em Teresina`,

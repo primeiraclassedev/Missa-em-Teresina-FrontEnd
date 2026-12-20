@@ -30,7 +30,7 @@ export const metadata = {
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/static/img/logo/liturgia1200x630.png",
+        url: "https://missaemteresina.com.br/img/logo/liturgia1200x630.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -44,7 +44,7 @@ export const metadata = {
     description:
       "Confira as leituras do dia durante as celebrações; acompanhe o Evangelho, as orações e o salmo da liturgia diária em Teresina.",
     images: [
-      "https://missaemteresina.com.br/static/img/logo/liturgia1200x630.png",
+      "https://missaemteresina.com.br/img/logo/liturgia1200x630.png",
     ],
   },
 };

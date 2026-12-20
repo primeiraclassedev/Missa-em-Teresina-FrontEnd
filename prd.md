@@ -131,7 +131,7 @@ Base: `NEXT_PUBLIC_API_URL` (padrão `https://missaemteresina.com.br/api`), cama
 
 1. **Endpoints que o front chama e podem não existir no back-end V2:** na leitura anterior do `Missa-em-Teresina-V2`, a API tinha `celebracoes/proximas/...` e `clerigos/<slug>/`, mas **não** `celebracoes/missas_proximas_por_perto/`, **não** a lista `GET /celebracoes/` com filtros e **não** a lista `GET /clerigos/`. Se o back-end em produção não tiver esses três, home (próximas missas), página de celebrações e lista de sacerdotes quebram silenciosamente (fallback vazio). **Confirmar/implementar no back-end.**
 2. **PWA vazio:** `manifest.json` e `service-worker.js` com 0 bytes; favicons do layout ausentes em `public/img/logo/` (só há o SVG). Registro do SW acontece, mas sem efeito útil.
-3. **Dados hardcoded:** fallback de quantidades (246/951/100) pode ficar defasado e mascarar queda da API; `MEDIA_BASE_URL` e URLs canônicas/OG fixas em `missaemteresina.com.br` (inclusive imagens OG servidas pelo back-end em `/static/img/logo/...`) dificultam ambientes de teste.
+3. **Dados hardcoded:** fallback de quantidades (246/951/100) pode ficar defasado e mascarar queda da API; `MEDIA_BASE_URL` e URLs canônicas/OG fixas em `missaemteresina.com.br` (inclusive imagens OG servidas pelo back-end em `/img/logo/...`) dificultam ambientes de teste.
 4. **Dependências externas sem contrato:** liturgia em `liturgia.up.railway.app` (serviço de terceiros, sem SLA conhecido) e notícias dependentes do WordPress da Arquidiocese continuar com a REST API pública.
 5. **Componente morto:** `AutoLocation.jsx` existe mas não é usado; geolocalização hoje só por botão em igrejas/celebrações.
 6. **Sem testes automatizados** nem CI visível no repositório; sem analytics.

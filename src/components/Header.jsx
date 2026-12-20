@@ -49,7 +49,7 @@ export default function Header() {
         <nav className={`nav-menu ${menuOpen ? "active" : ""}`}>
           <ul>
             <li>
-              <Link href="/celebracoes/?categoria=missa" onClick={closeMenu}>Missa Hoje</Link>
+              <Link href="/missa-hoje" onClick={closeMenu}>Missa Hoje</Link>
             </li>
             <li>
               <Link href="/igrejas/" onClick={closeMenu}>Igrejas</Link>

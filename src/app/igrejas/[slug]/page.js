@@ -7,7 +7,7 @@ import "./igreja.css";
 import "./share-buttons.css";
 
 const MEDIA_BASE_URL = "https://missaemteresina.com.br";
-const IMAGEM_PADRAO_OG = `${MEDIA_BASE_URL}/static/img/logo/logo_1200x630.png`;
+const IMAGEM_PADRAO_OG = `${MEDIA_BASE_URL}/img/logo/logo_1200x630.png`;
 
 function resolverUrlImagem(url) {
   if (!url) return null;

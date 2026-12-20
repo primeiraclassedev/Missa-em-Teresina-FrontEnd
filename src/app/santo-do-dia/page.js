@@ -28,7 +28,7 @@ export const metadata = {
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/static/img/logo/santo1200x630.png",
+        url: "https://missaemteresina.com.br/img/logo/santo1200x630.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -42,7 +42,7 @@ export const metadata = {
     description:
       "Descubra o Santo do Dia e acompanhe as celebrações católicas em Teresina. Encontre informações sobre a vida dos santos e suas festividades.",
     images: [
-      "https://missaemteresina.com.br/static/img/logo/santo1200x630.png",
+      "https://missaemteresina.com.br/img/logo/santo1200x630.png",
     ],
   },
 };

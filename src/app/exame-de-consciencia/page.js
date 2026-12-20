@@ -27,7 +27,7 @@ export const metadata = {
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/static/img/logo/exame1200x630.png",
+        url: "https://missaemteresina.com.br/img/logo/exame1200x630.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -41,7 +41,7 @@ export const metadata = {
     description:
       "Faça seu exame de consciência para se preparar para a confissão. Encontre igrejas, horários e celebrações católicas em Teresina.",
     images: [
-      "https://missaemteresina.com.br/static/img/logo/exame1200x630.png",
+      "https://missaemteresina.com.br/img/logo/exame1200x630.png",
     ],
   },
 };

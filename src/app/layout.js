@@ -56,7 +56,7 @@ export const metadata = {
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/static/img/logo/logo_1200x630.png",
+        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -69,7 +69,7 @@ export const metadata = {
     title: "Missa em Teresina - Encontre sua celebração",
     description:
       "Encontre horários de missas, igrejas, confissões e celebrações católicas em Teresina.",
-    images: ["https://missaemteresina.com.br/static/img/logo/logo_1200x630.png"],
+    images: ["https://missaemteresina.com.br/img/logo/logo_1200x630.png"],
   },
 };
 
