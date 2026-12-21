@@ -5,7 +5,10 @@ import {
   getCategoriasOracoes,
   getOracoesPaginadas,
 } from "@/services/oracoes";
+import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./oracoes.css";
+
+const URL_PAGINA = siteUrl("/oracoes/");
 
 export const metadata = {
   title: "Orações - Missa em Teresina",
@@ -20,7 +23,7 @@ export const metadata = {
     "paróquias em teresina",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/oracoes/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -28,11 +31,11 @@ export const metadata = {
     title: "Orações - Missa em Teresina",
     description:
       "Encontre orações diárias, preces e reflexões católicas em Teresina. Acesse nossa coleção de orações para momentos de fé e devoção.",
-    url: "https://missaemteresina.com.br/oracoes/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -45,9 +48,7 @@ export const metadata = {
     title: "Orações - Missa em Teresina",
     description:
       "Encontre orações diárias, preces e reflexões católicas em Teresina. Acesse nossa coleção de orações para momentos de fé e devoção.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
-    ],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 
@@ -94,11 +95,8 @@ export default function OracoesPage({ searchParams }) {
 
       <Suspense
         fallback={
-          <div
-            className="lp-container"
-            style={{ padding: "80px 20px", textAlign: "center" }}
-          >
-            <p>Carregando orações...</p>
+          <div className="lp-container">
+            <p className="loading-state">Carregando orações...</p>
           </div>
         }
       >

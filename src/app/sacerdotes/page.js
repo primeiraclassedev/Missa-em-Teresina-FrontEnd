@@ -3,6 +3,7 @@ import { getSacerdotes } from "@/services/api";
 import SacerdoteCard from "@/components/sacerdotes/SacerdoteCard";
 import SacerdotesBusca from "@/components/sacerdotes/SacerdotesBusca";
 import SacerdotesPaginacao from "@/components/sacerdotes/SacerdotesPaginacao";
+import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "../igrejas/igrejas.css";
 
 export const metadata = {
@@ -18,7 +19,7 @@ export const metadata = {
     "clero de teresina",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/sacerdotes/",
+    canonical: siteUrl("/sacerdotes/"),
   },
   openGraph: {
     type: "website",
@@ -26,11 +27,11 @@ export const metadata = {
     title: "Sacerdotes em Teresina - Missa em Teresina",
     description:
       "Encontre a lista de Sacerdotes de Teresina, informações e confira as comunidades em que eles celebram.",
-    url: "https://missaemteresina.com.br/sacerdotes/",
+    url: siteUrl("/sacerdotes/"),
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -43,9 +44,7 @@ export const metadata = {
     title: "Sacerdotes em Teresina - Missa em Teresina",
     description:
       "Encontre a lista de Sacerdotes de Teresina, informações e confira as comunidades em que eles celebram.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
-    ],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 
@@ -53,11 +52,8 @@ function SacerdotesFallback() {
   return (
     <div className="church-list-page">
       <section className="church-grid-section section-padding">
-        <div
-          className="container"
-          style={{ textAlign: "center", padding: "60px 0" }}
-        >
-          <p>Carregando sacerdotes...</p>
+        <div className="container">
+          <p className="loading-state">Carregando sacerdotes...</p>
         </div>
       </section>
     </div>
@@ -86,17 +82,7 @@ async function SacerdotesConteudo({ searchParams }) {
       <section className="church-grid-section section-padding">
         <div className="container">
           {erro && (
-            <div
-              role="alert"
-              style={{
-                padding: "16px",
-                marginBottom: "24px",
-                borderRadius: "8px",
-                backgroundColor: "#fce8e6",
-                color: "#c5221f",
-                textAlign: "center",
-              }}
-            >
+            <div role="alert" className="form-alert alert-error">
               {erro}
             </div>
           )}
@@ -109,7 +95,7 @@ async function SacerdotesConteudo({ searchParams }) {
             </div>
           ) : (
             !erro && (
-              <p style={{ textAlign: "center" }}>
+              <p className="empty-state">
                 {mensagem || "Nenhum sacerdote encontrado para sua busca."}
               </p>
             )

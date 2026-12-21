@@ -19,7 +19,7 @@ Este repositório contém **apenas a interface**. Os dados de igrejas, celebraç
 | Lint | ESLint 10 + `eslint-config-next` |
 | Config Next | `cacheComponents`, `partialPrefetching` e `reactCompiler` ligados em `next.config.mjs` |
 
-Identidade visual (variáveis em `src/app/globals.css`): azul-noite `#0C2036` (`--primary`), azul `#1E3A5F` (`--secondary`), azul de apoio `#4D7FB8`, dourado `#D4A72C` (`--accent`), creme `#F4F1E8` (`--bg-light`).
+Identidade visual e design system: tokens CSS em `:root` no `src/app/globals.css` (paleta principal — azul-noite `#0C2036` `--primary`, azul `#1E3A5F` `--secondary`, azul de apoio `#4D7FB8` `--support`, dourado `#D4A72C` `--accent` — superfícies, textos, feedback, cores litúrgicas e de redes sociais, tipografia, espaçamentos, raios, sombras, foco e transições). Componentes e páginas devem consumir tokens (`var(--...)`) em vez de valores literais.
 
 ## Como rodar
 
@@ -32,16 +32,24 @@ npm run dev
 
 Abra [http://localhost:3000](http://localhost:3000).
 
-### Variável de ambiente
+### Variáveis de ambiente
 
-A URL base da API é configurável. Sem ela, o padrão é a API de produção:
+Todas as URLs externas (site, mídia, APIs) ficam centralizadas em `src/config/site.js`, lidas a partir de variáveis `NEXT_PUBLIC_*` (veja `.env.example`). Copie o arquivo e ajuste conforme o ambiente; sem variáveis, os fallbacks usam a produção.
 
 ```bash
-# .env.local
-NEXT_PUBLIC_API_URL=https://missaemteresina.com.br/api
+cp .env.example .env
 ```
 
-Para desenvolver contra o Django local, aponte para ele (ex.: `http://localhost:8000/api`) e garanta que o back-end permita CORS para `http://localhost:3000`.
+| Variável | Uso | Padrão |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonicals, Open Graph, sitemap e robots | `https://missaemteresina.com.br` |
+| `NEXT_PUBLIC_MEDIA_URL` | Base de imagens/mídias relativas da API | `NEXT_PUBLIC_SITE_URL` |
+| `NEXT_PUBLIC_API_URL` | API Django (prefixo `/api`, sem barra final) | `NEXT_PUBLIC_SITE_URL/api` |
+| `NEXT_PUBLIC_LITURGIA_API_URL` | API externa de liturgia diária (com barra final) | `https://liturgia.up.railway.app/v2/` |
+| `NEXT_PUBLIC_WP_API_URL` | WordPress REST da Arquidiocese (sem barra final) | `https://arquidiocesedeteresina.org.br/wp-json/wp/v2` |
+| `NEXT_PUBLIC_WP_SITE_URL` | Site público da Arquidiocese | `https://arquidiocesedeteresina.org.br` |
+
+Para desenvolver contra o Django local, aponte `NEXT_PUBLIC_API_URL` (ex.: `http://localhost:8000/api`) e garanta que o back-end permita CORS para `http://localhost:3000`. O arquivo `.env` é ignorado pelo Git; `.env.example` é versionado.
 
 ### Scripts
 
@@ -79,6 +87,8 @@ src/
                         sacerdotes/, noticias/, liturgia/, oracoes/,
                         exame/, contato/, santo/) + Header, Footer, Hero,
                         ProximasMissas, AutoLocation, RegisterSW etc.
+  config/
+    site.js             URLs, endpoints e helpers de mídia/canonical (via env)
   services/
     api.js              camada única de acesso às APIs (fetch + cache)
     oracoes.js          acesso aos dados locais de orações
@@ -112,7 +122,7 @@ src/
 
 ## Integrações e endpoints
 
-Toda a comunicação fica em `src/services/api.js`. Base configurável por `NEXT_PUBLIC_API_URL` (padrão `https://missaemteresina.com.br/api`).
+Toda a comunicação fica em `src/services/api.js`. Base e endpoints são derivados de `src/config/site.js`, configuráveis por `NEXT_PUBLIC_API_URL` (padrão `https://missaemteresina.com.br/api`).
 
 **API Django (Missa em Teresina)**
 
@@ -138,7 +148,7 @@ Toda a comunicação fica em `src/services/api.js`. Base configurável por `NEXT
 
 **Comportamento em falha (fallbacks no código):** `quantidades` retorna valores fixos (246 igrejas, 951 celebrações, 100 sacerdotes); listas retornam vazias com mensagem de erro amigável; detalhe inexistente (404) vira página “não encontrado”; liturgia/santo retornam `null` e a página mostra estado vazio. O formulário de contato exibe o erro real retornado pela API (formato DRF).
 
-**Mídia:** imagens relativas retornadas pela API são prefixadas com `https://missaemteresina.com.br` (constante `MEDIA_BASE_URL` repetida em alguns componentes/utils).
+**Mídia:** imagens relativas retornadas pela API são prefixadas com `MEDIA_BASE_URL` (derivada de `NEXT_PUBLIC_MEDIA_URL` ou `NEXT_PUBLIC_SITE_URL`, via `mediaUrl()` em `src/config/site.js`).
 
 ## PWA
 
@@ -155,7 +165,7 @@ Metadata completa (title, description, canonical, Open Graph e Twitter Card em p
 Qualquer hospedagem com suporte a Next.js (Vercel, Netlify ou servidor Node próprio):
 
 1. `npm run build` e `npm run start` (ou o preset Next.js da plataforma).
-2. Definir `NEXT_PUBLIC_API_URL` no ambiente, se for diferente do padrão de produção.
+2. Definir as variáveis de `.env.example` no ambiente (ao menos `NEXT_PUBLIC_SITE_URL`/`NEXT_PUBLIC_API_URL`, se diferirem da produção).
 3. Garantir que a API Django aceite requisições do domínio do front (CORS) — as chamadas de leitura acontecem no servidor (Server Components), mas o `POST /contatos/` sai do navegador.
 
 ## Relação com o back-end

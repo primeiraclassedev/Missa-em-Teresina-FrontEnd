@@ -3,18 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getIgrejaPorSlug, getCelebracoesPorIgreja } from "@/services/api";
 import CompartilharIgreja from "@/components/igrejas/CompartilharIgreja";
+import { siteUrl, mediaUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./igreja.css";
 import "./share-buttons.css";
-
-const MEDIA_BASE_URL = "https://missaemteresina.com.br";
-const IMAGEM_PADRAO_OG = `${MEDIA_BASE_URL}/img/logo/logo_1200x630.png`;
-
-function resolverUrlImagem(url) {
-  if (!url) return null;
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/")) return `${MEDIA_BASE_URL}${url}`;
-  return `${MEDIA_BASE_URL}/${url}`;
-}
 
 function formatarHorario(horario) {
   if (!horario) return "";
@@ -84,8 +75,8 @@ export async function generateMetadata({ params }) {
 
   const titulo = `${igreja.nome} - Missa em Teresina`;
   const descricao = `Veja horários de missas, endereço, localização e informações da ${igreja.nome} em ${igreja.cidade || "Teresina"}.`;
-  const canonicalUrl = `${MEDIA_BASE_URL}/igrejas/${igreja.slug}/`;
-  const imagemOg = resolverUrlImagem(igreja.imagem_url) || IMAGEM_PADRAO_OG;
+  const canonicalUrl = siteUrl(`/igrejas/${igreja.slug}/`);
+  const imagemOg = mediaUrl(igreja.imagem_url) || IMAGEM_OG_PADRAO;
 
   return {
     title: titulo,
@@ -128,8 +119,8 @@ export async function generateMetadata({ params }) {
 function IgrejaFallback() {
   return (
     <section className="church-details section-padding">
-      <div className="container" style={{ textAlign: "center", padding: "60px 0" }}>
-        <p>Carregando informações da igreja...</p>
+      <div className="container">
+        <p className="loading-state">Carregando informações da igreja...</p>
       </div>
     </section>
   );
@@ -155,7 +146,7 @@ async function IgrejaConteudo({ params }) {
     ? "Capela"
     : "Igreja";
 
-  const imagemUrl = resolverUrlImagem(igreja.imagem_url);
+  const imagemUrl = mediaUrl(igreja.imagem_url);
   const temCoordenadas =
     igreja.latitude !== null &&
     igreja.longitude !== null &&
@@ -177,7 +168,7 @@ async function IgrejaConteudo({ params }) {
     "@type": "PlaceOfWorship",
     name: igreja.nome,
     description: `Horários de missas e celebrações na ${igreja.nome} - Bairro ${igreja.bairro}, ${igreja.cidade}-PI.`,
-    url: `${MEDIA_BASE_URL}/igrejas/${igreja.slug}/`,
+    url: siteUrl(`/igrejas/${igreja.slug}/`),
     address: {
       "@type": "PostalAddress",
       streetAddress: igreja.endereco,
@@ -447,7 +438,7 @@ async function IgrejaConteudo({ params }) {
                     </div>
                   ))
                 ) : (
-                  <p style={{ color: "#64748b", marginBottom: "24px" }}>
+                  <p className="schedule-empty">
                     Ainda não há horários de celebrações cadastrados para esta igreja.
                   </p>
                 )}
@@ -460,7 +451,6 @@ async function IgrejaConteudo({ params }) {
                       src={`https://maps.google.com/maps?q=${igreja.latitude},${igreja.longitude}&z=17&output=embed`}
                       width="100%"
                       height="260"
-                      style={{ border: 0 }}
                       allowFullScreen
                       loading="lazy"
                       title={`Mapa da ${igreja.nome}`}

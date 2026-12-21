@@ -1,13 +1,80 @@
-.qs-page { --qs-primary: #0C2036; --qs-secondary: #1E3A5F; --qs-support: #4D7FB8; --qs-accent: #D4A72C; --qs-bg: #F4F1E8; --qs-white: #FFFFFF; --qs-serif: 'Playfair Display', serif; --qs-sans: 'Inter', sans-serif; background-color: var(--qs-bg); overflow-x: hidden; } .qs-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; } .qs-padding { padding: 100px 0; } /* Hero Section */ .qs-hero { background: linear-gradient(135deg, var(--qs-primary) 0%, var(--qs-secondary) 100%); padding: 140px 0 100px; color: var(--qs-white); text-align: center; } .qs-tagline { display: block; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 600; color: var(--qs-support); margin-bottom: 15px; } .qs-hero__title { font-family: var(--qs-serif); font-size: clamp(2.5rem, 5vw, 3.5rem); color: var(--qs-accent); margin-bottom: 10px; line-height: 1.2; } .qs-hero__subtitle { max-width: 700px; margin: 0 auto; font-size: 1.15rem; opacity: 0.9; font-family: var(--qs-sans); } /* Header e Controles */ .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; } .btn-theme { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow); } /* Acordeão */ .accordion { margin-bottom: 15px; background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); } .accordion-header { padding: 18px 20px; width: 100%; text-align: left; background: none; border: none; color: var(--text-main); font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; } .accordion-header::after { content: '▼'; font-size: 0.7rem; transition: transform 0.3s; color: var(--accent); } .accordion.active .accordion-header::after { transform: rotate(180deg); } .accordion-content { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); } .accordion.active .accordion-content { display: block; } /* Form Elements */ .form-group { margin: 20px 0; } label.select-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; color: var(--text-muted); } select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); font-size: 1rem; } /* Checkboxes Grandes Mobile-First */ .checkbox-item { display: flex; align-items: flex-start; gap: 15px; padding: 15px 0; border-bottom: 1px solid var(--border); cursor: pointer; } .checkbox-item:last-child { border-bottom: none; } input[type="checkbox"] { min-width: 24px; min-height: 24px; cursor: pointer; accent-color: var(--accent); margin-top: 3px; } .checkbox-text { font-size: 0.95rem; line-height: 1.4; } /* Roteiro de Confissão (Modo Confessionário) */ .script-container { margin-top: 40px; background: var(--confessional-bg); border: 2px solid var(--accent); border-radius: 16px; padding: 25px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); } .script-title { color: var(--accent); font-size: 1.2rem; margin-bottom: 15px; text-align: center; text-transform: uppercase; letter-spacing: 1px; } #confession-script { white-space: pre-wrap; font-size: 1.1rem; color: var(--confessional-text); font-style: italic; margin-bottom: 25px; line-height: 1.6; } /* Botões de Ação */ .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .btn { padding: 15px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); } .btn-copy { background: var(--accent); color: var(--primary); } .btn-copy:active { transform: scale(0.98); } .btn-clear { background: #E53E3E; color: white; } /* Footer Missa em Teresina */ .footer-logo { text-align: center; margin-top: 50px; opacity: 0.6; } @media (max-width: 480px) { .container { padding: 15px; } #confession-script { font-size: 1rem; } }
+/* ==========================================================================
+   EXAME DE CONSCIÊNCIA — ESCOPO .qs-page
+   ========================================================================== */
 
-/* =========================
-   Ajuste geral da página
-========================= */
+.qs-page {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    overflow-x: hidden;
+    margin-bottom: 30px;
+}
 
+.qs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
 
-/* Espaçamento entre hero e accordions */
+.qs-padding {
+    padding: 100px 0;
+}
+
+/* Hero Section */
 .qs-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    padding: 140px 0 100px;
+    color: var(--white);
+    text-align: center;
     margin-bottom: 60px;
+}
+
+.qs-tagline {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--support);
+    margin-bottom: 15px;
+}
+
+.qs-hero__title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--accent);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.qs-hero__subtitle {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    opacity: 0.9;
+    font-family: var(--sans);
+}
+
+/* Header e Controles */
+.qs-page .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.qs-page .btn-theme {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow);
 }
 
 /* =========================
@@ -21,10 +88,9 @@
     border-radius: 16px;
     border: 1px solid var(--border);
     overflow: hidden;
-    box-shadow: 0 8px 28px rgba(12, 32, 54, 0.08);
+    box-shadow: var(--shadow-md);
 }
 
-/* Cabeçalho do accordion */
 .accordion-header {
     width: 100%;
     padding: 20px 26px;
@@ -35,7 +101,6 @@
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -60,10 +125,9 @@
     display: none;
     padding: 26px;
     border-top: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.45);
+    background: var(--bg-card);
 }
 
-/* Quando aberto */
 .accordion.active .accordion-content {
     display: block;
 }
@@ -80,11 +144,11 @@
    Formulários e selects
 ========================= */
 
-.form-group {
+.qs-page .form-group {
     margin: 0 auto 24px;
 }
 
-label.select-label {
+.qs-page label.select-label {
     display: block;
     font-size: 0.92rem;
     font-weight: 700;
@@ -92,22 +156,28 @@ label.select-label {
     color: var(--text-muted);
 }
 
-select {
+.qs-page select {
     width: 100%;
     padding: 14px 16px;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg-body);
+    border: 1px solid var(--border-strong);
+    background: var(--white);
     color: var(--text-main);
     font-size: 1rem;
     outline: none;
+    transition: var(--transition);
+}
+
+.qs-page select:focus {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
 }
 
 /* =========================
    Checkboxes organizados
 ========================= */
 
-.checkbox-item {
+.qs-page .checkbox-item {
     display: flex;
     align-items: flex-start;
     gap: 14px;
@@ -116,11 +186,11 @@ select {
     cursor: pointer;
 }
 
-.checkbox-item:last-child {
+.qs-page .checkbox-item:last-child {
     border-bottom: none;
 }
 
-input[type="checkbox"] {
+.qs-page input[type="checkbox"] {
     min-width: 24px;
     min-height: 24px;
     margin-top: 2px;
@@ -128,7 +198,7 @@ input[type="checkbox"] {
     accent-color: var(--accent);
 }
 
-.checkbox-text {
+.qs-page .checkbox-text {
     font-size: 0.96rem;
     line-height: 1.55;
     color: var(--text-main);
@@ -145,7 +215,7 @@ input[type="checkbox"] {
     border: 2px solid var(--accent);
     border-radius: 18px;
     padding: 32px;
-    box-shadow: 0 8px 30px rgba(12, 32, 54, 0.1);
+    box-shadow: var(--shadow-md);
 }
 
 .script-title {
@@ -167,13 +237,58 @@ input[type="checkbox"] {
     line-height: 1.7;
 }
 
-/* Botões */
-.action-btns {
+/* Botões de Ação */
+.qs-page .action-btns {
     max-width: 520px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
+}
+
+.qs-page .btn {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.qs-page .btn-copy {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.qs-page .btn-copy:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.qs-page .btn-copy:active {
+    transform: scale(0.98);
+}
+
+.qs-page .btn-clear {
+    background: var(--error);
+    color: var(--white);
+}
+
+.qs-page .btn-clear:hover {
+    background: var(--error-hover);
+    transform: translateY(-2px);
+}
+
+/* Footer Missa em Teresina */
+.qs-page .footer-logo {
+    text-align: center;
+    margin-top: 50px;
+    opacity: 0.6;
 }
 
 /* =========================
@@ -200,20 +315,20 @@ input[type="checkbox"] {
         padding: 22px 20px;
     }
 
-    .checkbox-item {
+    .qs-page .checkbox-item {
         gap: 12px;
         padding: 15px 0;
     }
 
-    .checkbox-text {
+    .qs-page .checkbox-text {
         font-size: 0.94rem;
     }
 
-    .script-container {
+    .qs-page > .script-container {
         padding: 26px 20px;
     }
 
-    .action-btns {
+    .qs-page .action-btns {
         grid-template-columns: 1fr;
     }
 }

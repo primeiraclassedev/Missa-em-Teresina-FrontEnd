@@ -1,12 +1,9 @@
 import { getTodasOracoes } from "@/services/oracoes";
+import { ENDPOINTS, SITE_URL } from "@/config/site";
 
-const BASE = "https://missaemteresina.com.br";
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://missaemteresina.com.br/api";
-
-async function buscarTodosSlugs(endpoint) {
+async function buscarTodosSlugs(urlInicial) {
   const slugs = [];
-  let url = `${API_BASE_URL}/${endpoint}/`;
+  let url = urlInicial;
   try {
     for (let pagina = 0; pagina < 60 && url; pagina += 1) {
       const response = await fetch(url, {
@@ -27,8 +24,8 @@ async function buscarTodosSlugs(endpoint) {
 
 export default async function sitemap() {
   const [igrejas, sacerdotes] = await Promise.all([
-    buscarTodosSlugs("igrejas"),
-    buscarTodosSlugs("clerigos"),
+    buscarTodosSlugs(ENDPOINTS.igrejas),
+    buscarTodosSlugs(ENDPOINTS.sacerdotes),
   ]);
   const estaticas = [
     ["", 1, "daily"], ["missa-hoje", 0.95, "daily"],
@@ -39,15 +36,15 @@ export default async function sitemap() {
     ["oracoes", 0.7, "weekly"], ["exame-de-consciencia", 0.8, "monthly"],
     ["quem-somos", 0.5, "monthly"], ["contato", 0.5, "monthly"],
   ].map(([path, priority, changeFrequency]) => ({
-    url: path ? `${BASE}/${path}/` : `${BASE}/`,
+    url: path ? `${SITE_URL}/${path}/` : `${SITE_URL}/`,
     changeFrequency,
     priority,
   }));
   return [
     ...estaticas,
-    ...igrejas.map((slug) => ({ url: `${BASE}/igrejas/${slug}/`, changeFrequency: "weekly", priority: 0.9 })),
-    ...sacerdotes.map((slug) => ({ url: `${BASE}/sacerdotes/${slug}/`, changeFrequency: "monthly", priority: 0.6 })),
-    ...getTodasOracoes().map((o) => ({ url: `${BASE}/oracoes/${o.slug}/`, changeFrequency: "monthly", priority: 0.6 })),
+    ...igrejas.map((slug) => ({ url: `${SITE_URL}/igrejas/${slug}/`, changeFrequency: "weekly", priority: 0.9 })),
+    ...sacerdotes.map((slug) => ({ url: `${SITE_URL}/sacerdotes/${slug}/`, changeFrequency: "monthly", priority: 0.6 })),
+    ...getTodasOracoes().map((o) => ({ url: `${SITE_URL}/oracoes/${o.slug}/`, changeFrequency: "monthly", priority: 0.6 })),
     // Notícias republicadas ficam fora do sitemap (noindex, follow).
   ];
 }

@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import SantoDoDia from "@/components/santo/SantoDoDia";
 import { getSantoDoDia } from "@/services/api";
+import { siteUrl, mediaUrl } from "@/config/site";
 import "./santo_do_dia.css";
 import "./share-buttons.css";
+
+const URL_PAGINA = siteUrl("/santo-do-dia/");
+const IMAGEM_OG = mediaUrl("/img/logo/santo1200x630.png");
 
 export const metadata = {
   title: "Santo do Dia - Missa em Teresina",
@@ -16,7 +20,7 @@ export const metadata = {
     "santos de hoje",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/santo-do-dia/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -24,11 +28,11 @@ export const metadata = {
     title: "Santo do Dia - Missa em Teresina",
     description:
       "Descubra o Santo do Dia e acompanhe as celebrações católicas em Teresina. Encontre informações sobre a vida dos santos e suas festividades.",
-    url: "https://missaemteresina.com.br/santo-do-dia/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/santo1200x630.png",
+        url: IMAGEM_OG,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -41,9 +45,7 @@ export const metadata = {
     title: "Santo do Dia - Missa em Teresina",
     description:
       "Descubra o Santo do Dia e acompanhe as celebrações católicas em Teresina. Encontre informações sobre a vida dos santos e suas festividades.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/santo1200x630.png",
-    ],
+    images: [IMAGEM_OG],
   },
 };
 
@@ -55,9 +57,11 @@ async function SantoConteudo({ searchParams }) {
 
   if (!santo) {
     return (
-      <div className="lp-container" style={{ padding: "80px 20px", textAlign: "center" }}>
-        <h2>Santo do dia não encontrado</h2>
-        <p>Não foi possível carregar as informações para a data selecionada.</p>
+      <div className="lp-container">
+        <div className="empty-state">
+          <h2>Santo do dia não encontrado</h2>
+          <p>Não foi possível carregar as informações para a data selecionada.</p>
+        </div>
       </div>
     );
   }
@@ -69,8 +73,8 @@ export default function SantoDoDiaPage({ searchParams }) {
   return (
     <Suspense
       fallback={
-        <div className="lp-container" style={{ padding: "80px 20px", textAlign: "center" }}>
-          <p>Carregando Santo do Dia...</p>
+        <div className="lp-container">
+          <p className="loading-state">Carregando santo do dia...</p>
         </div>
       }
     >

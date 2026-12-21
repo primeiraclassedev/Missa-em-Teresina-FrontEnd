@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import LiturgiaView from "@/components/liturgia/LiturgiaView";
 import { getLiturgia } from "@/services/api";
+import { siteUrl, mediaUrl } from "@/config/site";
 import "./liturgia.css";
 import "./share-buttons.css";
+
+const URL_PAGINA = siteUrl("/liturgia/");
+const IMAGEM_OG = mediaUrl("/img/logo/liturgia1200x630.png");
 
 export const metadata = {
   title: "Liturgia Diária - Missa em Teresina",
@@ -18,7 +22,7 @@ export const metadata = {
     "folheto missa",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/liturgia/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -26,11 +30,11 @@ export const metadata = {
     title: "Liturgia Diária - Missa em Teresina",
     description:
       "Confira as leituras do dia durante as celebrações; acompanhe o Evangelho, as orações e o salmo da liturgia diária em Teresina.",
-    url: "https://missaemteresina.com.br/liturgia/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/liturgia1200x630.png",
+        url: IMAGEM_OG,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -43,9 +47,7 @@ export const metadata = {
     title: "Liturgia Diária - Missa em Teresina",
     description:
       "Confira as leituras do dia durante as celebrações; acompanhe o Evangelho, as orações e o salmo da liturgia diária em Teresina.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/liturgia1200x630.png",
-    ],
+    images: [IMAGEM_OG],
   },
 };
 
@@ -57,15 +59,14 @@ async function LiturgiaConteudo({ searchParams }) {
 
   if (!liturgia) {
     return (
-      <div
-        className="lp-container"
-        style={{ padding: "80px 20px", textAlign: "center" }}
-      >
-        <h2>Liturgia não encontrada</h2>
-        <p>
-          Não foi possível carregar as leituras para a data selecionada. Tente
-          novamente em instantes.
-        </p>
+      <div className="lp-container">
+        <div className="empty-state">
+          <h2>Liturgia não encontrada</h2>
+          <p>
+            Não foi possível carregar as leituras para a data selecionada. Tente
+            novamente em instantes.
+          </p>
+        </div>
       </div>
     );
   }
@@ -82,11 +83,8 @@ export default function LiturgiaPage({ searchParams }) {
   return (
     <Suspense
       fallback={
-        <div
-          className="lp-container"
-          style={{ padding: "80px 20px", textAlign: "center" }}
-        >
-          <p>Carregando Liturgia Diária...</p>
+        <div className="lp-container">
+          <p className="loading-state">Carregando liturgia diária...</p>
         </div>
       }
     >

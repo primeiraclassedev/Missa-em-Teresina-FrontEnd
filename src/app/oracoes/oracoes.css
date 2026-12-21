@@ -1,19 +1,10 @@
 /* ESCOPO ISOLADO: LITURGIA PAGE (LP) */
 .liturgia-page {
-    --lp-primary: #0C2036;
-    --lp-secondary: #1E3A5F;
-    --lp-support: #4D7FB8;
-    --lp-accent: #D4A72C;
-    --lp-bg: #F4F1E8;
-    --lp-white: #FFFFFF;
-    --lp-serif: 'Playfair Display', serif;
-    --lp-sans: 'Inter', sans-serif;
-    --lp-transition: all 0.3s ease;
-    
-    background-color: var(--lp-bg);
+    background-color: var(--bg-light);
     min-height: 100vh;
     padding-bottom: 80px;
-    font-family: var(--lp-sans);
+    font-family: var(--sans);
+    color: var(--text-main);
 }
 
 .lp-container {
@@ -24,16 +15,16 @@
 
 /* HERO SECTION */
 .lp-hero {
-    background: linear-gradient(135deg, var(--lp-primary) 0%, var(--lp-secondary) 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
     padding: 80px 0 60px;
-    color: var(--lp-white);
+    color: var(--white);
     text-align: center;
     margin-bottom: 50px;
 }
 
 .lp-tagline {
     display: block;
-    color: var(--lp-accent);
+    color: var(--accent);
     font-weight: 600;
     letter-spacing: 2px;
     margin-bottom: 10px;
@@ -42,10 +33,11 @@
 }
 
 .lp-hero-title {
-    font-family: var(--lp-serif);
+    font-family: var(--serif);
     font-size: clamp(2.2rem, 5vw, 3.2rem);
     margin: 0;
     line-height: 1.1;
+    color: var(--white);
 }
 
 /* GRID LAYOUT */
@@ -64,24 +56,24 @@
 }
 
 .lp-prayer-card {
-    background: var(--lp-white);
+    background: var(--white);
     padding: 40px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
     margin-bottom: 25px;
-    transition: var(--lp-transition);
+    transition: var(--transition);
     border-left: 4px solid transparent;
 }
 
 .lp-prayer-card:hover {
     transform: translateY(-3px);
-    border-left-color: var(--lp-accent);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border-left-color: var(--accent);
+    box-shadow: var(--shadow-md);
 }
 
 .lp-section-label {
     display: inline-block;
-    color: var(--lp-support);
+    color: var(--support);
     text-transform: uppercase;
     font-size: 0.7rem;
     font-weight: 800;
@@ -90,15 +82,15 @@
 }
 
 .lp-reading-title { 
-    font-family: var(--lp-serif); 
-    color: var(--lp-primary); 
+    font-family: var(--serif); 
+    color: var(--primary); 
     font-size: 1.8rem; 
     line-height: 1.2;
     margin: 0 0 15px 0;
 }
 
 .lp-reading-excerpt {
-    color: #555;
+    color: var(--text-secondary);
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -109,16 +101,16 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: var(--lp-accent);
+    color: var(--accent);
     text-decoration: none;
     font-weight: 700;
     font-size: 0.9rem;
     text-transform: uppercase;
-    transition: var(--lp-transition);
+    transition: var(--transition);
 }
 
 .lp-btn-rezar:hover {
-    color: var(--lp-primary);
+    color: var(--primary);
     transform: translateX(5px);
 }
 
@@ -129,25 +121,25 @@
 }
 
 .lp-sidebar-box {
-    background: var(--lp-white);
+    background: var(--white);
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    box-shadow: var(--shadow-sm);
 }
 
 .lp-sidebar-title {
-    font-family: var(--lp-serif);
-    color: var(--lp-primary);
+    font-family: var(--serif);
+    color: var(--primary);
     font-size: 1.3rem;
     margin-bottom: 20px;
     padding-bottom: 10px;
-    border-bottom: 2px solid var(--lp-bg);
+    border-bottom: 2px solid var(--bg-light);
 }
 
 .lp-form-group label {
     display: block;
     font-size: 0.8rem;
-    color: #777;
+    color: var(--text-muted);
     margin-bottom: 10px;
 }
 
@@ -155,18 +147,18 @@
     width: 100%;
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #ddd;
-    background-color: #f9f9f9;
-    font-family: var(--lp-sans);
-    color: var(--lp-primary);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-subtle);
+    font-family: var(--sans);
+    color: var(--primary);
     outline: none;
     cursor: pointer;
-    transition: var(--lp-transition);
+    transition: var(--transition);
 }
 
 .lp-sidebar-form select:focus {
-    border-color: var(--lp-accent);
-    background-color: #fff;
+    border-color: var(--accent);
+    background-color: var(--white);
 }
 
 /* PAGINAÇÃO */
@@ -180,31 +172,31 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: var(--lp-white);
+    background: var(--white);
     padding: 10px 20px;
     border-radius: 50px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
 }
 
 .lp-page-link {
-    color: var(--lp-secondary);
+    color: var(--secondary);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
     padding: 5px 12px;
     border-radius: 4px;
-    transition: var(--lp-transition);
+    transition: var(--transition);
 }
 
 .lp-page-link:hover {
-    background-color: var(--lp-bg);
-    color: var(--lp-accent);
+    background-color: var(--bg-light);
+    color: var(--accent);
 }
 
 .lp-page-current {
     font-size: 0.85rem;
     font-weight: 800;
-    color: var(--lp-accent);
+    color: var(--accent);
     padding: 0 10px;
 }
 

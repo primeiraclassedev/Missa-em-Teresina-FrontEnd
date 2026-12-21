@@ -1,15 +1,12 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://missaemteresina.com.br/api";
+import {
+  API_BASE_URL,
+  ENDPOINTS,
+  LITURGIA_API_URL,
+  WP_API_BASE_URL,
+} from "@/config/site";
 
-export const ENDPOINTS = {
-  quantidades: `${API_BASE_URL}/quantidades/`,
-  contatos: `${API_BASE_URL}/contatos/`,
-  proximasMissas: `${API_BASE_URL}/celebracoes/missas_proximas_por_perto/`,
-  celebracoes: `${API_BASE_URL}/celebracoes/`,
-  igrejas: `${API_BASE_URL}/igrejas/`,
-  sacerdotes: `${API_BASE_URL}/clerigos/`,
-  santoDoDia: `${API_BASE_URL}/santo-do-dia/`,
-};
+// Reexportados para manter compatibilidade com imports existentes.
+export { API_BASE_URL, ENDPOINTS, LITURGIA_API_URL, WP_API_BASE_URL };
 
 export async function getQuantidades() {
   try {
@@ -106,8 +103,6 @@ export async function getSantoDoDia(data = null) {
   }
 }
 
-export const LITURGIA_API_URL = "https://liturgia.up.railway.app/v2/";
-
 export async function getLiturgia(data = null) {
   try {
     let url = LITURGIA_API_URL;
@@ -135,9 +130,6 @@ export async function getLiturgia(data = null) {
     return null;
   }
 }
-
-export const WP_API_BASE_URL =
-  "https://arquidiocesedeteresina.org.br/wp-json/wp/v2";
 
 function formatarDataNoticia(dataIso) {
   if (!dataIso) return "";

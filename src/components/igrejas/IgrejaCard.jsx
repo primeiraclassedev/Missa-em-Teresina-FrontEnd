@@ -2,18 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-
-const MEDIA_BASE_URL = "https://missaemteresina.com.br";
-
-function resolverUrlImagem(url) {
-  if (!url) return null;
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/")) return `${MEDIA_BASE_URL}${url}`;
-  return `${MEDIA_BASE_URL}/${url}`;
-}
+import { mediaUrl } from "@/config/site";
 
 export default function IgrejaCard({ igreja }) {
-  const imagemInicial = resolverUrlImagem(igreja.imagem_url);
+  const imagemInicial = mediaUrl(igreja.imagem_url);
   const [imgErro, setImgErro] = useState(false);
 
   const distanciaFormatada =

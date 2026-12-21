@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getNoticiaPorId, limparHtml, truncarTexto } from "@/services/api";
+import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./detalhe_noticia.css";
 
 const DESCRICAO_PADRAO =
@@ -23,10 +24,8 @@ export async function generateMetadata({ params }) {
   const seoDescription = resumoLimpo
     ? truncarTexto(resumoLimpo, 160)
     : DESCRICAO_PADRAO;
-  const canonicalUrl = `https://missaemteresina.com.br/noticias/${noticia.id}/`;
-  const imagemOg =
-    noticia.imagem ||
-    "https://missaemteresina.com.br/img/logo/logo_1200x630.png";
+  const canonicalUrl = siteUrl(`/noticias/${noticia.id}/`);
+  const imagemOg = noticia.imagem || IMAGEM_OG_PADRAO;
 
   return {
     title: `${tituloLimpo} - Missa em Teresina`,
@@ -71,11 +70,8 @@ export async function generateMetadata({ params }) {
 function NoticiaFallback() {
   return (
     <div className="news-detail-page">
-      <div
-        className="np-container np-container--narrow"
-        style={{ padding: "60px 0", textAlign: "center" }}
-      >
-        <p>Carregando notícia...</p>
+      <div className="np-container np-container--narrow">
+        <p className="loading-state">Carregando notícia...</p>
       </div>
     </div>
   );

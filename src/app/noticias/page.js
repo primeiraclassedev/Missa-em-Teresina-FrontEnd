@@ -1,7 +1,10 @@
 import { getUltimasNoticias } from "@/services/api";
 import NoticiaCard from "@/components/noticias/NoticiaCard";
+import { siteUrl, WP_SITE_URL, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./igrejas.css";
 import "./noticias.css";
+
+const URL_PAGINA = siteUrl("/noticias/");
 
 export const metadata = {
   title: "Notícias da Arquidiocese - Missa em Teresina",
@@ -15,7 +18,7 @@ export const metadata = {
     "clero de teresina",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/noticias/",
+    canonical: URL_PAGINA,
   },
   // Notícias republicadas da Arquidiocese: fora do índice, links seguidos.
   robots: { index: false, follow: true },
@@ -25,11 +28,11 @@ export const metadata = {
     title: "Notícias da Arquidiocese - Missa em Teresina",
     description:
       "Confira as últimas notícias da Arquidiocese de Teresina, informações sobre eventos, celebrações e atividades da comunidade católica.",
-    url: "https://missaemteresina.com.br/noticias/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -42,9 +45,7 @@ export const metadata = {
     title: "Notícias da Arquidiocese - Missa em Teresina",
     description:
       "Confira as últimas notícias da Arquidiocese de Teresina, informações sobre eventos, celebrações e atividades da comunidade católica.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
-    ],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 
@@ -69,17 +70,7 @@ export default async function NoticiasPage() {
       <section className="church-grid-section section-padding">
         <div className="container">
           {erro && (
-            <div
-              role="alert"
-              style={{
-                padding: "16px",
-                marginBottom: "24px",
-                borderRadius: "8px",
-                backgroundColor: "#fce8e6",
-                color: "#c5221f",
-                textAlign: "center",
-              }}
-            >
+            <div role="alert" className="form-alert alert-error">
               {erro}
             </div>
           )}
@@ -93,7 +84,7 @@ export default async function NoticiasPage() {
             </div>
           ) : (
             !erro && (
-              <p style={{ textAlign: "center" }}>
+              <p className="empty-state">
                 Nenhuma notícia encontrada no momento.
               </p>
             )
@@ -102,7 +93,7 @@ export default async function NoticiasPage() {
           {/* CTA PARA O SITE DA ARQUIDIOCESE */}
           <div className="more-news-action">
             <a
-              href="https://arquidiocesedeteresina.org.br/category/noticias/"
+              href={`${WP_SITE_URL}/category/noticias/`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-archive"

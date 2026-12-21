@@ -3,20 +3,6 @@
    Layout focado em legibilidade e hierarquia hagiográfica
    ========================================================================== */
 
-:root {
-    --primary: #0C2036;
-    --secondary: #1E3A5F;
-    --accent: #D4A72C; /* Dourado */
-    --white: #FFFFFF;
-    --bg-light: #F4F1E8;
-    --text-main: #2D3748;
-    --text-muted: #718096;
-    --serif: 'Playfair Display', serif;
-    --sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    --transition: all 0.3s ease;
-}
-
 /* 1. ESTRUTURA GERAL */
 .liturgia-page {
     background-color: var(--bg-light);
@@ -58,11 +44,12 @@
     line-height: 1.1;
     margin-bottom: 30px;
     font-weight: 700;
+    color: var(--white);
 }
 
 /* 3. FORMULÁRIO DE DATA */
 .lp-date-form {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-glass);
     padding: 20px;
     border-radius: 12px;
     display: inline-block;
@@ -89,7 +76,7 @@
 .lp-date-form input[type="date"] {
     padding: 10px 15px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-glass-strong);
     background: var(--white);
     color: var(--primary);
     font-family: var(--sans);
@@ -138,7 +125,7 @@
 /* 5. CORREÇÃO CRÍTICA DE TIPOGRAFIA */
 .lp-reading-text {
     font-size: 1.2rem;
-    color: #334155;
+    color: var(--text-main);
     line-height: 1.8;
 }
 
@@ -185,7 +172,7 @@
     max-height: 500px;
     height: auto;
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-md);
 }
 
 .santo-img-caption {
@@ -199,7 +186,7 @@
 .lp-source {
     margin-top: 40px;
     padding-top: 20px;
-    border-top: 1px solid #E2E8F0;
+    border-top: 1px solid var(--border);
     font-size: 0.9rem;
 }
 

@@ -45,7 +45,7 @@
 }
 
 .cabecalho-celebracoes h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--serif);
     font-size: clamp(2rem, 5vw, 2.75rem);
     margin: 0 0 1rem 0;
     line-height: 1.1;
@@ -59,11 +59,11 @@
 }
 
 .cabecalho-resumo {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--surface-glass);
     padding: 1.5rem;
     border-radius: var(--border-radius);
     text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--border-glass);
     min-width: 180px;
 }
 
@@ -99,7 +99,7 @@
 
 .painel-localizacao-ativo {
     border-color: var(--accent);
-    background: linear-gradient(135deg, var(--white) 0%, rgba(212, 167, 44, 0.05) 100%);
+    background: linear-gradient(135deg, var(--white) 0%, var(--accent-soft) 100%);
 }
 
 .localizacao-informacao {
@@ -122,7 +122,7 @@
 
 .painel-localizacao-ativo .localizacao-icone {
     color: var(--accent);
-    background: rgba(212, 167, 44, 0.1);
+    background: var(--accent-soft);
 }
 
 .botao-localizacao {
@@ -140,7 +140,7 @@
 .botao-localizacao:hover {
     background-color: var(--primary);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: var(--shadow);
 }
 
 /* 4. FILTROS
@@ -170,7 +170,7 @@
 
 .link-limpar {
     font-size: 0.875rem;
-    color: #e53e3e;
+    color: var(--error);
     text-decoration: none;
     font-weight: 700;
     transition: var(--transition);
@@ -201,9 +201,9 @@
 .campo-filtro select, 
 .campo-filtro input[type="time"] {
     padding: 0.875rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-strong);
     border-radius: 0.75rem;
-    background-color: #f9fafb;
+    background-color: var(--bg-subtle);
     font-family: inherit;
     font-size: 1rem;
     color: var(--text-color);
@@ -214,7 +214,7 @@
 .campo-filtro input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(12, 32, 54, 0.1);
+    box-shadow: var(--focus-ring-primary);
 }
 
 .acoes-filtros {
@@ -238,7 +238,7 @@
 .botao-secundario {
     flex: 1;
     text-align: center;
-    background-color: #edf2f7;
+    background-color: var(--bg-muted);
     color: var(--text-color);
     padding: 1rem;
     border-radius: 6px;
@@ -256,7 +256,7 @@
 }
 
 .cabecalho-resultados h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--serif);
     color: var(--primary);
     font-size: 1.75rem;
 }
@@ -291,13 +291,13 @@
 
 .cartao-celebracao:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    box-shadow: var(--shadow-lg);
 }
 
 .cartao-imagem {
     position: relative;
     aspect-ratio: 16 / 9;
-    background-color: #f3f4f6;
+    background-color: var(--bg-muted);
 }
 
 .cartao-imagem img {
@@ -347,7 +347,7 @@
 .horario-celebracao strong { font-size: 1.75rem; color: var(--primary); font-weight: 800; }
 
 .cartao-celebracao h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--serif);
     font-size: 1.4rem;
     margin-bottom: 0.5rem;
     color: var(--primary);
@@ -383,7 +383,7 @@
 }
 
 .destaque-distancia {
-    background: rgba(212, 167, 44, 0.1);
+    background: var(--accent-soft);
     padding: 0.75rem;
     border-radius: 0.5rem;
     color: var(--primary);
@@ -408,10 +408,10 @@
 }
 
 .botao-detalhes { background: var(--primary); color: var(--white); }
-.botao-mapa { background: #edf2f7; color: var(--text-color); }
+.botao-mapa { background: var(--bg-muted); color: var(--text-color); }
 .botao-whatsapp { 
     grid-column: span 2; 
-    background: #25d366; 
+    background: var(--brand-whatsapp); 
     color: var(--white); 
 }
 
@@ -454,7 +454,7 @@
     color: var(--white);
     border-color: var(--primary);
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-sm);
 }
 
 .paginacao-item-ativo .paginacao-link {

@@ -3,19 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSacerdotePorSlug } from "@/services/api";
 import CompartilharSacerdote from "@/components/sacerdotes/CompartilharSacerdote";
+import { siteUrl, mediaUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./padre.css";
 import "./share-buttons.css";
 
-const MEDIA_BASE_URL = "https://missaemteresina.com.br";
-const IMAGEM_PADRAO_OG = `${MEDIA_BASE_URL}/img/logo/logo_1200x630.png`;
-const IMAGEM_PADRAO_IGREJA = `${MEDIA_BASE_URL}/img/logo_missa_em_teresina.png`;
-
-function resolverUrlImagem(url) {
-  if (!url) return null;
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/")) return `${MEDIA_BASE_URL}${url}`;
-  return `${MEDIA_BASE_URL}/${url}`;
-}
+const IMAGEM_PADRAO_IGREJA = mediaUrl("/img/logo_missa_em_teresina.png");
 
 function formatarDataBr(dataIso) {
   if (!dataIso) return null;
@@ -53,8 +45,8 @@ export async function generateMetadata({ params }) {
 
   const titulo = `${sacerdote.nome} - Missa em Teresina`;
   const descricao = `Veja horários de missas, endereço, localização e informações do ${sacerdote.nome} em Teresina.`;
-  const canonicalUrl = `${MEDIA_BASE_URL}/sacerdotes/${sacerdote.slug}/`;
-  const imagemOg = resolverUrlImagem(sacerdote.foto_url) || IMAGEM_PADRAO_OG;
+  const canonicalUrl = siteUrl(`/sacerdotes/${sacerdote.slug}/`);
+  const imagemOg = mediaUrl(sacerdote.foto_url) || IMAGEM_OG_PADRAO;
 
   return {
     title: titulo,
@@ -97,11 +89,8 @@ export async function generateMetadata({ params }) {
 function SacerdoteFallback() {
   return (
     <section className="clerigo-details section-padding">
-      <div
-        className="container"
-        style={{ textAlign: "center", padding: "60px 0" }}
-      >
-        <p>Carregando informações do sacerdote...</p>
+      <div className="container">
+        <p className="loading-state">Carregando informações do sacerdote...</p>
       </div>
     </section>
   );
@@ -115,7 +104,7 @@ async function SacerdoteConteudo({ params }) {
     notFound();
   }
 
-  const fotoUrl = resolverUrlImagem(sacerdote.foto_url);
+  const fotoUrl = mediaUrl(sacerdote.foto_url);
   const badgeOrdem = obterBadgeGrauOrdem(sacerdote.grau_ordem);
   const prefixoHonorifico = obterPrefixoHonorifico(sacerdote);
   const tituloSobre = sacerdote.titulo || `${prefixoHonorifico} ${sacerdote.nome}`;
@@ -141,7 +130,7 @@ async function SacerdoteConteudo({ params }) {
     "@type": "Person",
     name: sacerdote.nome,
     honorificPrefix: prefixoHonorifico,
-    url: `${MEDIA_BASE_URL}/sacerdotes/${sacerdote.slug}/`,
+    url: siteUrl(`/sacerdotes/${sacerdote.slug}/`),
     ...(sacerdote.data_nasc ? { birthDate: sacerdote.data_nasc } : {}),
     ...(fotoUrl ? { image: fotoUrl } : {}),
     description: `${tituloSobre} - Membro do clero ${
@@ -203,23 +192,12 @@ async function SacerdoteConteudo({ params }) {
                         className="profile-img"
                       />
                     ) : (
-                      <div
-                        className="profile-img-placeholder"
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          height: "100%",
-                          minHeight: "220px",
-                          backgroundColor: "#f1f5f9",
-                        }}
-                      >
-                        <i
-                          className="fa-solid fa-user"
-                          style={{ fontSize: "48px", color: "#4D7FB8" }}
-                          aria-hidden="true"
-                        ></i>
-                      </div>
+                      <div className="profile-img-placeholder">
+                      <i
+                        className="fa-solid fa-user"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
                     )}
                   </div>
 
@@ -368,7 +346,7 @@ async function SacerdoteConteudo({ params }) {
                       <div className="church-cards-grid">
                         {sacerdote.igrejas.map((igreja) => {
                           const igrejaImg =
-                            resolverUrlImagem(igreja.imagem_url) ||
+                            mediaUrl(igreja.imagem_url) ||
                             IMAGEM_PADRAO_IGREJA;
 
                           return (

@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="main-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <h3 style={{ color: "white", marginBottom: "15px" }}>
+          <h3>
             Missa em Teresina
           </h3>
           <p>
@@ -16,7 +16,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-links">
-          <h4 style={{ color: "white" }}>Links Rápidos</h4>
+          <h4>Links rápidos</h4>
           <ul>
             <li><Link href="/">Início</Link></li>
             <li><Link href="/missa-hoje">Missas de hoje em Teresina</Link></li>
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-social">
-          <h4 style={{ color: "white" }}>Acompanhe</h4>
+          <h4>Acompanhe</h4>
           <p>Siga-nos para atualizações.</p>
 
           <div className="footer-social-buttons">

@@ -2,18 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-
-const MEDIA_BASE_URL = "https://missaemteresina.com.br";
-
-function resolverUrlImagem(url) {
-  if (!url) return null;
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/")) return `${MEDIA_BASE_URL}${url}`;
-  return `${MEDIA_BASE_URL}/${url}`;
-}
+import { mediaUrl } from "@/config/site";
 
 export default function SacerdoteCard({ sacerdote }) {
-  const imagemInicial = resolverUrlImagem(sacerdote.foto_url);
+  const imagemInicial = mediaUrl(sacerdote.foto_url);
   const [imgErro, setImgErro] = useState(false);
 
   return (
@@ -34,8 +26,7 @@ export default function SacerdoteCard({ sacerdote }) {
           ) : (
             <div className="card-image-placeholder">
               <i
-                className="fa-solid fa-user"
-                style={{ fontSize: "40px", color: "#4D7FB8" }}
+                className="fa-solid fa-user placeholder-icon"
                 aria-hidden="true"
               ></i>
             </div>

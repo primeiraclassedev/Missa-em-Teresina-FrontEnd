@@ -64,8 +64,8 @@ export default function ContactSection() {
         <div className="hc-wrapper">
           <div className="hc-info-column">
             <div className="hc-header">
-              <span className="hc-subtitle">Canais de Apoio</span>
-              <h2 className="hc-title">Fale Conosco</h2>
+              <span className="hc-subtitle">Canais de apoio</span>
+              <h2 className="hc-title">Fale conosco</h2>
               <p className="hc-description">
                 Dúvidas, sugestões ou atualizações de horários? Estamos prontos
                 para ouvir você.
@@ -84,7 +84,7 @@ export default function ContactSection() {
               <div className="hc-info-item">
                 <span className="hc-icon">📱</span>
                 <div className="hc-info-text">
-                  <strong>Redes Sociais</strong>
+                  <strong>Redes sociais</strong>
                   <p>@missaemteresina</p>
                 </div>
               </div>
@@ -92,8 +92,8 @@ export default function ContactSection() {
 
             <div className="hc-alert-box">
               <p>
-                <strong>Aviso:</strong> para atualizações de horários, favor
-                informar o nome da paróquia e o bairro.
+                <strong>Aviso:</strong> para atualizações de horários, informe o
+                nome da paróquia e o bairro.
               </p>
             </div>
           </div>
@@ -101,12 +101,12 @@ export default function ContactSection() {
           <div className="hc-form-card">
             <form onSubmit={handleSubmit} className="hc-form">
               <div className="hc-form-group">
-                <label htmlFor="hc-name">Nome Completo</label>
+                <label htmlFor="hc-name">Nome completo</label>
                 <input
                   type="text"
                   id="hc-name"
                   name="nome"
-                  placeholder="Ex: João Silva"
+                  placeholder="Ex.: João Silva"
                   value={formData.nome}
                   onChange={handleChange}
                   required
@@ -157,14 +157,18 @@ export default function ContactSection() {
                 className="hc-btn-submit"
                 disabled={status === "enviando"}
               >
-                {status === "enviando" ? "Enviando..." : "Enviar Mensagem"}
+                {status === "enviando" ? "Enviando..." : "Enviar mensagem"}
               </button>
 
               {status === "sucesso" && (
-                <p role="status">{feedback}</p>
+                <p role="status" className="form-alert alert-success">
+                  {feedback}
+                </p>
               )}
               {status === "erro" && (
-                <p role="alert">{feedback}</p>
+                <p role="alert" className="form-alert alert-error">
+                  {feedback}
+                </p>
               )}
             </form>
           </div>

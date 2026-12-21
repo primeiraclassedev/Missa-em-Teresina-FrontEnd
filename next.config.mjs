@@ -1,3 +1,21 @@
+import { MEDIA_BASE_URL, SITE_URL, WP_SITE_URL } from "./src/config/site.js";
+
+function hostnameDe(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return null;
+  }
+}
+
+const hostsPermitidos = [
+  ...new Set(
+    [SITE_URL, MEDIA_BASE_URL, WP_SITE_URL]
+      .map(hostnameDe)
+      .filter(Boolean)
+  ),
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   cacheComponents: true,
@@ -6,10 +24,10 @@ const nextConfig = {
   // Canonicals, sitemap e URLs legadas do Django usam barra final.
   trailingSlash: true,
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "missaemteresina.com.br" },
-      { protocol: "https", hostname: "arquidiocesedeteresina.org.br" },
-    ],
+    remotePatterns: hostsPermitidos.map((hostname) => ({
+      protocol: "https",
+      hostname,
+    })),
   },
   async redirects() {
     // permanent:true gera 308 (equivalente permanente ao 301 para SEO).

@@ -1,13 +1,11 @@
-"use client";
+import { cacheLife } from "next/cache";
 
-import { useEffect, useState } from "react";
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
 
-export default function CurrentYear() {
-  const [year, setYear] = useState(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
-  return <span suppressHydrationWarning>{year ?? ""}</span>;
+export default async function CurrentYear() {
+  return <span>{await getCurrentYear()}</span>;
 }

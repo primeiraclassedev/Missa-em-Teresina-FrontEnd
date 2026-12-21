@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/config/site";
+
 export default function robots() {
   return {
     rules: [
@@ -7,6 +9,6 @@ export default function robots() {
         disallow: ["/api/", "/admin/", "/dashboard/", "/login/", "/logout/"],
       },
     ],
-    sitemap: "https://missaemteresina.com.br/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

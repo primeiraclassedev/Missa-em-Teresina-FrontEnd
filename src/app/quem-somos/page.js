@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./quem_somos.css";
+
+const URL_PAGINA = siteUrl("/quem-somos/");
 
 export const metadata = {
   title: "Quem Somos - Missa em Teresina",
@@ -14,7 +17,7 @@ export const metadata = {
     "Johny William Pereira de Sousa",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/quem-somos/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -22,11 +25,11 @@ export const metadata = {
     title: "Quem Somos - Missa em Teresina",
     description:
       "Saiba mais sobre a missa em Teresina e nossa comunidade católica.",
-    url: "https://missaemteresina.com.br/quem-somos/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -39,9 +42,7 @@ export const metadata = {
     title: "Quem Somos - Missa em Teresina",
     description:
       "Saiba mais sobre a missa em Teresina e nossa comunidade católica.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
-    ],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 

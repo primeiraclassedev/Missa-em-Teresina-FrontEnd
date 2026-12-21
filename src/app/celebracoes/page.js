@@ -3,7 +3,10 @@ import { getCelebracoes } from "@/services/api";
 import CelebracoesFiltros from "@/components/celebracoes/CelebracoesFiltros";
 import CelebracaoCard from "@/components/celebracoes/CelebracaoCard";
 import CelebracoesPaginacao from "@/components/celebracoes/CelebracoesPaginacao";
+import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./lista_celebracoes.css";
+
+const URL_PAGINA = siteUrl("/celebracoes/");
 
 export const metadata = {
   title: "Celebrações - Missa em Teresina",
@@ -17,7 +20,7 @@ export const metadata = {
     "adoração em teresina",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/celebracoes/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -25,11 +28,11 @@ export const metadata = {
     title: "Celebrações - Missa em Teresina",
     description:
       "Confira as próximas celebrações nas igrejas de Teresina; tem filtragem por dia, bairro, horário e categoria.",
-    url: "https://missaemteresina.com.br/celebracoes/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -42,20 +45,15 @@ export const metadata = {
     title: "Celebrações - Missa em Teresina",
     description:
       "Confira as próximas celebrações nas igrejas de Teresina; tem filtragem por dia, bairro, horário e categoria.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
-    ],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 
 function CelebracoesFallback() {
   return (
     <div className="pagina-celebracoes">
-      <div
-        className="container-celebracoes"
-        style={{ textAlign: "center", padding: "60px 0" }}
-      >
-        <p>Carregando celebrações...</p>
+      <div className="container-celebracoes">
+        <p className="loading-state">Carregando celebrações...</p>
       </div>
     </div>
   );
@@ -146,17 +144,7 @@ async function CelebracoesConteudo({ searchParams }) {
         </section>
 
         {erro && (
-          <div
-            role="alert"
-            style={{
-              padding: "16px",
-              marginBottom: "24px",
-              borderRadius: "8px",
-              backgroundColor: "#fce8e6",
-              color: "#c5221f",
-              textAlign: "center",
-            }}
-          >
+          <div role="alert" className="form-alert alert-error">
             {erro}
           </div>
         )}
@@ -174,7 +162,7 @@ async function CelebracoesConteudo({ searchParams }) {
           </section>
         ) : (
           !erro && (
-            <p style={{ textAlign: "center", padding: "40px 0" }}>
+            <p className="empty-state">
               Nenhuma celebração encontrada para os filtros selecionados.
             </p>
           )

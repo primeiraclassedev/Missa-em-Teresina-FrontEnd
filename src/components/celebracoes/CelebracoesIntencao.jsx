@@ -63,14 +63,14 @@ export default async function CelebracoesIntencao({
       </section>
       <div className="container-celebracoes">
         {linksRelacionados.length > 0 && (
-          <nav aria-label="Horários relacionados" style={{ display: "flex", flexWrap: "wrap", gap: "12px", margin: "24px 0" }}>
+          <nav aria-label="Horários relacionados" className="related-links">
             {linksRelacionados.map((link) => (
               <Link key={link.href} href={link.href} className="botao-detalhes">{link.label}</Link>
             ))}
           </nav>
         )}
         {erro && (
-          <div role="alert" style={{ padding: "16px", marginBottom: "24px", borderRadius: "8px", backgroundColor: "#fce8e6", color: "#c5221f", textAlign: "center" }}>
+          <div role="alert" className="form-alert alert-error">
             {erro}
           </div>
         )}
@@ -86,7 +86,7 @@ export default async function CelebracoesIntencao({
           </section>
         ) : (
           !erro && (
-            <p style={{ textAlign: "center", padding: "40px 0" }}>
+            <p className="empty-state">
               Nenhum horário cadastrado para esta busca no momento. Veja{" "}
               <Link href="/igrejas/">todas as igrejas de Teresina</Link> ou{" "}
               <Link href="/celebracoes/">todas as celebrações</Link>.
@@ -94,10 +94,10 @@ export default async function CelebracoesIntencao({
           )
         )}
         {faq.length > 0 && (
-          <section style={{ margin: "40px 0" }}>
+          <section className="faq-section">
             <h2>Perguntas frequentes</h2>
             {faq.map((item) => (
-              <div key={item.pergunta} style={{ marginTop: "16px" }}>
+              <div key={item.pergunta} className="faq-item">
                 <h3>{item.pergunta}</h3>
                 <p>{item.resposta}</p>
               </div>

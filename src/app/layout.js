@@ -2,6 +2,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RegisterSW from "@/components/RegisterSW";
+import { IMAGEM_OG_PADRAO, THEME_COLOR, siteUrl } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -30,7 +31,7 @@ export const metadata = {
   ],
   manifest: "/manifest.json",
   alternates: {
-    canonical: "https://missaemteresina.com.br/",
+    canonical: siteUrl("/"),
   },
   verification: {
     google: "G7ojn3x3KGM5CgX3PX8uubYLal8LRVcM2g2kYcOanKE",
@@ -52,11 +53,11 @@ export const metadata = {
     title: "Missa em Teresina - Encontre sua celebração",
     description:
       "Encontre horários de missas, igrejas, confissões e celebrações católicas em Teresina.",
-    url: "https://missaemteresina.com.br/",
+    url: siteUrl("/"),
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -69,12 +70,12 @@ export const metadata = {
     title: "Missa em Teresina - Encontre sua celebração",
     description:
       "Encontre horários de missas, igrejas, confissões e celebrações católicas em Teresina.",
-    images: ["https://missaemteresina.com.br/img/logo/logo_1200x630.png"],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 
 export const viewport = {
-  themeColor: "#1E3A5F",
+  themeColor: THEME_COLOR,
 };
 
 export default function RootLayout({ children }) {

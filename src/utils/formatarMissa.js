@@ -1,5 +1,4 @@
-const MEDIA_BASE_URL = "https://missaemteresina.com.br";
-const IMAGEM_PADRAO = "/img/logo_missa_em_teresina.png";
+import { IMAGEM_PADRAO, mediaUrl } from "@/config/site";
 
 function formatarHorario(horario) {
   if (!horario) return "";
@@ -8,19 +7,7 @@ function formatarHorario(horario) {
 }
 
 function resolverUrlImagem(url) {
-  if (!url) return IMAGEM_PADRAO;
-
-  // Se já for uma URL completa (http:// ou https://), usa direto
-  if (url.startsWith("http://") || url.startsWith("https://")) {
-    return url;
-  }
-
-  // Se for caminho relativo do Django (/media/...), adiciona o domínio
-  if (url.startsWith("/")) {
-    return `${MEDIA_BASE_URL}${url}`;
-  }
-
-  return `${MEDIA_BASE_URL}/${url}`;
+  return mediaUrl(url) || IMAGEM_PADRAO;
 }
 
 export function mapearCelebracaoParaCard(item) {

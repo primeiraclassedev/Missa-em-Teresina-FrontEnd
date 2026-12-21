@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { canonicalUrl } from "@/config/site";
 import CelebracoesIntencao, { hojeEmTeresina } from "@/components/celebracoes/CelebracoesIntencao";
 
 export async function generateMetadata({ searchParams }) {
@@ -9,9 +10,7 @@ export async function generateMetadata({ searchParams }) {
   const page = Math.max(1, Number(params?.page) || 1);
   const titulo = `Missa Hoje em Teresina — Horários de ${hoje.diaSemana}, ${hoje.dataCurta} | Missa em Teresina`;
   const descricao = "Todas as missas de hoje em Teresina (PI) por horário e bairro. Encontre a próxima missa perto de você nas igrejas cadastradas.";
-  const canonical = page > 1
-    ? `https://missaemteresina.com.br/missa-hoje/?page=${page}`
-    : "https://missaemteresina.com.br/missa-hoje/";
+  const canonical = canonicalUrl("/missa-hoje/", page);
   return {
     title: titulo, description: descricao,
     alternates: { canonical },
@@ -47,5 +46,5 @@ async function Conteudo({ searchParams }) {
 }
 
 export default function MissaHojePage({ searchParams }) {
-  return <Suspense fallback={<p style={{ textAlign: "center", padding: "60px 0" }}>Carregando missas de hoje...</p>}><Conteudo searchParams={searchParams} /></Suspense>;
+  return <Suspense fallback={<p className="loading-state">Carregando missas de hoje...</p>}><Conteudo searchParams={searchParams} /></Suspense>;
 }

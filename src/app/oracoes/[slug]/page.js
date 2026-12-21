@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOracaoPorSlug, getTodasOracoes, gerarResumo } from "@/services/oracoes";
+import { siteUrl } from "@/config/site";
 import "../oracoes.css";
 
 export function generateStaticParams() {
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
     title: `${oracao.titulo} - Orações - Missa em Teresina`,
     description: gerarResumo(oracao.texto, 155),
     alternates: {
-      canonical: `https://missaemteresina.com.br/oracoes/${oracao.slug}/`,
+      canonical: siteUrl(`/oracoes/${oracao.slug}/`),
     },
   };
 }
@@ -48,14 +49,11 @@ export default async function OracaoDetalhePage({ params }) {
       <div className="lp-container lp-main-grid">
         <article className="lp-content-column">
           <section className="lp-reading-section">
-            <div
-              className="lp-reading-text"
-              style={{ whiteSpace: "pre-line" }}
-            >
+            <div className="lp-reading-text pre-line">
               {oracao.texto}
             </div>
 
-            <div style={{ marginTop: "32px" }}>
+            <div className="content-actions">
               <Link href="/oracoes" className="lp-btn-rezar">
                 <i className="fas fa-chevron-left" /> Voltar para Orações
               </Link>

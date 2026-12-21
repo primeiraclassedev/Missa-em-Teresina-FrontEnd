@@ -1,5 +1,8 @@
 import ContatoForm from "@/components/contato/ContatoForm";
+import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./contato.css";
+
+const URL_PAGINA = siteUrl("/contato/");
 
 export const metadata = {
   title: "Contato - Missa em Teresina",
@@ -13,7 +16,7 @@ export const metadata = {
     "paróquias em teresina",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/contato/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -21,11 +24,11 @@ export const metadata = {
     title: "Contato - Missa em Teresina",
     description:
       "Entre em contato conosco para dúvidas, sugestões ou informações sobre as celebrações católicas em Teresina.",
-    url: "https://missaemteresina.com.br/contato/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
+        url: IMAGEM_OG_PADRAO,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -38,9 +41,7 @@ export const metadata = {
     title: "Contato - Missa em Teresina",
     description:
       "Entre em contato conosco para dúvidas, sugestões ou informações sobre as celebrações católicas em Teresina.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/logo_1200x630.png",
-    ],
+    images: [IMAGEM_OG_PADRAO],
   },
 };
 
@@ -50,7 +51,7 @@ export default function ContatoPage() {
       {/* SEÇÃO HERO */}
       <section className="contact-hero">
         <div className="container">
-          <h1>Fale Conosco</h1>
+          <h1>Fale conosco</h1>
           <p>
             Dúvidas, sugestões ou atualizações de horários? Estamos prontos para
             ouvir você.
@@ -64,7 +65,7 @@ export default function ContatoPage() {
           <div className="contact-wrapper">
             <div className="contact-info-aside">
               <div className="info-card-small">
-                <h3>Canais de Apoio</h3>
+                <h3>Canais de apoio</h3>
                 <div className="c-item">
                   <span className="c-icon">📧</span>
                   <div>
@@ -75,15 +76,15 @@ export default function ContatoPage() {
                 <div className="c-item">
                   <span className="c-icon">📱</span>
                   <div>
-                    <strong>Redes Sociais</strong>
+                    <strong>Redes sociais</strong>
                     <p>@missaemteresina</p>
                   </div>
                 </div>
               </div>
               <div className="info-alert">
                 <p>
-                  <strong>Aviso:</strong> Para atualizações de horários, favor
-                  informar o nome da paróquia e o bairro.
+                  <strong>Aviso:</strong> para atualizações de horários, informe
+                  o nome da paróquia e o bairro.
                 </p>
               </div>
             </div>

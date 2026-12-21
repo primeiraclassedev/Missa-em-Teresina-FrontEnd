@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-
-const IMAGEM_PADRAO_NOTICIA = "/img/igreja-placeholder.webp";
+import { IMAGEM_PADRAO_NOTICIA } from "@/config/site";
 
 export default function NoticiaCard({ noticia }) {
   function handleImageError(event) {

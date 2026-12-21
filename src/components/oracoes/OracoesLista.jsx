@@ -18,7 +18,9 @@ export default function OracoesLista({
     return (
       <article className="lp-content-column">
         <div className="lp-list-wrapper">
-          <p>Nenhuma oração encontrada para esta categoria.</p>
+          <p className="empty-state">
+              Nenhuma oração encontrada para esta categoria.
+            </p>
         </div>
       </article>
     );

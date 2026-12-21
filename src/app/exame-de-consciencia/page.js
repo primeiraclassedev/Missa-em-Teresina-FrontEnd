@@ -1,7 +1,11 @@
 import ShareButtons from "@/components/exame/ShareButtons";
 import ExameInterativo from "@/components/exame/ExameInterativo";
+import { siteUrl, mediaUrl } from "@/config/site";
 import "./exame.css";
 import "./share-buttons.css";
+
+const URL_PAGINA = siteUrl("/exame-de-consciencia/");
+const IMAGEM_OG = mediaUrl("/img/logo/exame1200x630.png");
 
 export const metadata = {
   title: "Exame de Consciência - Missa em Teresina",
@@ -15,7 +19,7 @@ export const metadata = {
     "paróquias em teresina",
   ],
   alternates: {
-    canonical: "https://missaemteresina.com.br/exame-de-consciencia/",
+    canonical: URL_PAGINA,
   },
   openGraph: {
     type: "website",
@@ -23,11 +27,11 @@ export const metadata = {
     title: "Exame de Consciência - Missa em Teresina",
     description:
       "Faça seu exame de consciência para se preparar para a confissão. Encontre igrejas, horários e celebrações católicas em Teresina.",
-    url: "https://missaemteresina.com.br/exame-de-consciencia/",
+    url: URL_PAGINA,
     locale: "pt_BR",
     images: [
       {
-        url: "https://missaemteresina.com.br/img/logo/exame1200x630.png",
+        url: IMAGEM_OG,
         width: 1200,
         height: 630,
         type: "image/png",
@@ -40,15 +44,13 @@ export const metadata = {
     title: "Exame de Consciência - Missa em Teresina",
     description:
       "Faça seu exame de consciência para se preparar para a confissão. Encontre igrejas, horários e celebrações católicas em Teresina.",
-    images: [
-      "https://missaemteresina.com.br/img/logo/exame1200x630.png",
-    ],
+    images: [IMAGEM_OG],
   },
 };
 
 export default function ExameDeConscienciaPage() {
   return (
-    <div className="qs-page" style={{ marginBottom: "30px" }}>
+    <div className="qs-page">
       <section className="qs-hero">
         <div className="qs-container">
           <div className="qs-hero__content">

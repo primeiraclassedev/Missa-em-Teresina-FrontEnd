@@ -59,7 +59,7 @@ export default function LiturgiaView({ liturgia, dataSelecionada = null, alerta 
                 <h2 className="lp-reading-refrão">R. {salmo.refrao}</h2>
               </div>
               <div className="lp-reading-text lp-reading-text--italic">
-                <p style={{ whiteSpace: "pre-line" }}>{salmo.texto}</p>
+                <p className="pre-line">{salmo.texto}</p>
               </div>
             </section>
           )}

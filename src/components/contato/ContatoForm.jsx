@@ -71,13 +71,6 @@ export default function ContatoForm() {
             status.tipo === "sucesso" ? "alert-success" : "alert-error"
           }`}
           role="alert"
-          style={{
-            padding: "12px 16px",
-            marginBottom: "20px",
-            borderRadius: "8px",
-            backgroundColor: status.tipo === "sucesso" ? "#e6f4ea" : "#fce8e6",
-            color: status.tipo === "sucesso" ? "#1e4620" : "#c5221f",
-          }}
         >
           {status.texto}
         </div>
@@ -85,19 +78,19 @@ export default function ContatoForm() {
 
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor="nome">Nome Completo</label>
+          <label htmlFor="nome">Nome completo</label>
           <input
             type="text"
             id="nome"
             name="nome"
-            placeholder="Seu nome aqui"
+            placeholder="Ex.: João Silva"
             value={formData.nome}
             onChange={handleChange}
             required
             disabled={enviando}
           />
           {errosCampo.nome?.[0] && (
-            <small className="field-error" style={{ color: "#c5221f" }}>
+            <small className="field-error">
               {errosCampo.nome[0]}
             </small>
           )}
@@ -118,7 +111,7 @@ export default function ContatoForm() {
             disabled={enviando}
           />
           {errosCampo.email?.[0] && (
-            <small className="field-error" style={{ color: "#c5221f" }}>
+            <small className="field-error">
               {errosCampo.email[0]}
             </small>
           )}
@@ -136,7 +129,7 @@ export default function ContatoForm() {
             disabled={enviando}
           />
           {errosCampo.telefone?.[0] && (
-            <small className="field-error" style={{ color: "#c5221f" }}>
+            <small className="field-error">
               {errosCampo.telefone[0]}
             </small>
           )}
@@ -156,7 +149,7 @@ export default function ContatoForm() {
           disabled={enviando}
         />
         {errosCampo.mensagem?.[0] && (
-          <small className="field-error" style={{ color: "#c5221f" }}>
+          <small className="field-error">
             {errosCampo.mensagem[0]}
           </small>
         )}

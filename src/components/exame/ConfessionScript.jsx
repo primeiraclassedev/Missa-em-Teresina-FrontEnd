@@ -22,10 +22,10 @@ export default function ConfessionScript({ scriptText, onClear }) {
 
       <div className="action-btns">
         <button type="button" className="btn btn-copy" onClick={handleCopy}>
-          {copied ? "✅ Copiado!" : "Copiar Texto"}
+          {copied ? "Copiado!" : "Copiar texto"}
         </button>
         <button type="button" className="btn btn-clear" onClick={onClear}>
-          Limpar Tudo
+          Limpar tudo
         </button>
       </div>
     </section>
