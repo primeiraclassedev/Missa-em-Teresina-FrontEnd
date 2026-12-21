@@ -1,5 +1,7 @@
 import Link from "next/link";
-import ShareButtons from "@/components/exame/ShareButtons";
+import Alert from "@/components/ui/Alert";
+import Button from "@/components/ui/Button";
+import ShareButtons from "@/components/ui/ShareButtons";
 
 export default function LiturgiaHero({
   dataTexto,
@@ -25,7 +27,7 @@ export default function LiturgiaHero({
             </div>
           )}
 
-          {alerta && <div className="lp-liturgia-alert">{alerta}</div>}
+          {alerta && <Alert variant="warning">{alerta}</Alert>}
 
           <form method="get" action="/liturgia" className="lp-date-form">
             <label htmlFor="lp-data-liturgia">

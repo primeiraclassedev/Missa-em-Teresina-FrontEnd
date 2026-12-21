@@ -3,6 +3,10 @@ import { getCelebracoes } from "@/services/api";
 import CelebracoesFiltros from "@/components/celebracoes/CelebracoesFiltros";
 import CelebracaoCard from "@/components/celebracoes/CelebracaoCard";
 import CelebracoesPaginacao from "@/components/celebracoes/CelebracoesPaginacao";
+import SkeletonPage from "@/components/ui/SkeletonPage";
+import Alert from "@/components/ui/Alert";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./lista_celebracoes.css";
 
@@ -48,16 +52,6 @@ export const metadata = {
     images: [IMAGEM_OG_PADRAO],
   },
 };
-
-function CelebracoesFallback() {
-  return (
-    <div className="pagina-celebracoes">
-      <div className="container-celebracoes">
-        <p className="loading-state">Carregando celebrações...</p>
-      </div>
-    </div>
-  );
-}
 
 async function CelebracoesConteudo({ searchParams }) {
   const params = await searchParams;
@@ -143,11 +137,7 @@ async function CelebracoesConteudo({ searchParams }) {
           </div>
         </section>
 
-        {erro && (
-          <div role="alert" className="form-alert alert-error">
-            {erro}
-          </div>
-        )}
+        {erro && <Alert variant="error">{erro}</Alert>}
 
         {/* LISTAGEM */}
         {results.length > 0 ? (
@@ -162,9 +152,15 @@ async function CelebracoesConteudo({ searchParams }) {
           </section>
         ) : (
           !erro && (
-            <p className="empty-state">
-              Nenhuma celebração encontrada para os filtros selecionados.
-            </p>
+            <EmptyState
+              icon={<Icon name="calendar" size={28} />}
+              title="Nenhuma celebração encontrada"
+              description="Não encontramos celebrações para os filtros selecionados. Tente limpar os filtros ou consultar todas as igrejas."
+              action="Limpar filtros"
+              actionHref="/celebracoes/"
+              secondaryAction="Ver igrejas"
+              secondaryHref="/igrejas/"
+            />
           )
         )}
       </div>
@@ -182,7 +178,9 @@ async function CelebracoesConteudo({ searchParams }) {
 
 export default function CelebracoesPage({ searchParams }) {
   return (
-    <Suspense fallback={<CelebracoesFallback />}>
+    <Suspense
+      fallback={<SkeletonPage count={6} label="Carregando celebrações" />}
+    >
       <CelebracoesConteudo searchParams={searchParams} />
     </Suspense>
   );

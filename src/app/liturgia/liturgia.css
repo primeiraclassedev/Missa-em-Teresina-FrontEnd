@@ -349,3 +349,328 @@
     outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
+
+/* ==========================================================================
+   REDESIGN VISUAL — Liturgia do dia
+   Escopo: .liturgia-page.liturgia-page--liturgia
+   (isola os estilos das páginas de Orações e Santo do Dia, que usam .lp-*)
+   ========================================================================== */
+
+.liturgia-page.liturgia-page--liturgia {
+    background: linear-gradient(180deg, #f7f2e8 0%, #f2eadc 100%);
+    color: var(--text-main);
+    padding-bottom: 72px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-hero {
+    background:
+        radial-gradient(700px 320px at 82% 8%, rgba(226, 180, 74, 0.16), transparent 62%),
+        linear-gradient(150deg, #071421 0%, #0a1c2f 58%, #071421 100%);
+    padding: 68px 0 60px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(226, 180, 74, 0.3);
+    color: #f8f3e9;
+    overflow: hidden;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-tagline {
+    color: var(--accent);
+    letter-spacing: 2.4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-hero-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    color: #f8f3e9;
+    margin-bottom: 22px;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-cor-badge {
+    border: 1px solid rgba(226, 180, 74, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f6f1e6;
+    padding: 7px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+    backdrop-filter: blur(4px);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-hero .ui-alert {
+    max-width: 560px;
+    margin: 18px auto 0;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-hero .ui-share {
+    margin-top: 4px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form {
+    margin: 34px auto 0;
+    max-width: 600px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form label {
+    color: #c3cfdb;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form-row {
+    gap: 10px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form input[type="date"] {
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    background: #ffffff;
+    color: var(--primary);
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    min-height: 50px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form input[type="date"]:focus {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form button,
+.liturgia-page.liturgia-page--liturgia .lp-date-reset {
+    border-radius: var(--radius-pill);
+    height: 50px;
+    padding: 0 24px;
+    font-size: 0.78rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form button {
+    background: var(--accent);
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-form button:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 8px 22px rgba(226, 180, 74, 0.28);
+    transform: translateY(-1px);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-reset {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #f6f1e6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-date-reset:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-main-grid {
+    display: grid;
+    gap: 34px;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    margin-top: 0;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-content-column {
+    display: block;
+    max-width: none;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e8e0d3;
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    padding: 46px 54px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-section {
+    margin-bottom: 54px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-section:last-child {
+    margin-bottom: 0;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-section-label {
+    display: block;
+    color: var(--accent-strong);
+    letter-spacing: 2px;
+    font-size: 0.7rem;
+    border-bottom-color: #ece4d6;
+    padding-bottom: 9px;
+    margin-bottom: 20px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-section-label--gold {
+    color: var(--accent-strong);
+    border-bottom-color: rgba(226, 180, 74, 0.35);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-ref {
+    color: var(--accent-strong);
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-title {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-refrão {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-text {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    line-height: 1.88;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-text--italic {
+    font-style: italic !important;
+    color: var(--text-secondary);
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-reading-text--gospel {
+    color: var(--primary);
+    border-left: 3px solid var(--accent);
+    background: #fbf7ee;
+    padding: 22px 26px;
+    border-radius: 0 18px 18px 0;
+    font-weight: 400;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-antifona .lp-text-card {
+    background: #fbf7ee;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 16px 16px 0;
+    padding: 18px 22px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-antifona .lp-reading-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-sidebar-box {
+    background: #ffffff;
+    border: 1px solid #e8e0d3;
+    border-radius: 22px;
+    box-shadow: var(--shadow-sm);
+    padding: 26px;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-sidebar-title {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-sidebar-title::after {
+    background: #ece4d6;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-prayer-item strong {
+    color: var(--accent-strong);
+    letter-spacing: 1.3px;
+    font-size: 0.68rem;
+}
+
+.liturgia-page.liturgia-page--liturgia .lp-prayer-item p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 992px) {
+    .liturgia-page.liturgia-page--liturgia .lp-hero {
+        padding: 56px 0 50px;
+        margin-bottom: 30px;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-main-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-content-column {
+        padding: 36px 30px;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-sticky-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .liturgia-page.liturgia-page--liturgia .lp-content-column {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-reading-text {
+        font-size: 1.04rem;
+        line-height: 1.8;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-reading-text--gospel {
+        padding: 16px;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-reading-title {
+        font-size: 1.6rem;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-date-form {
+        padding: 16px;
+        margin-top: 26px;
+    }
+
+    .liturgia-page.liturgia-page--liturgia .lp-date-form input[type="date"],
+    .liturgia-page.liturgia-page--liturgia .lp-date-form button,
+    .liturgia-page.liturgia-page--liturgia .lp-date-reset {
+        width: 100%;
+    }
+}

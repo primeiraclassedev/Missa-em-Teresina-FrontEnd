@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Pagination from "@/components/ui/Pagination";
 
 function montarHref(page, search, lat, lon) {
   const params = new URLSearchParams();
@@ -21,43 +21,14 @@ export default function IgrejasPaginacao({
   lat,
   lon,
 }) {
-  if (totalPaginas <= 1) return null;
-
   return (
-    <section className="pagination-section">
-      <div className="container">
-        <nav className="pagination-nav" aria-label="Navegação da paginação">
-          {temAnterior ? (
-            <Link
-              href={montarHref(paginaAtual - 1, search, lat, lon)}
-              className="page-btn arrow-btn"
-              aria-label="Página anterior"
-            >
-              ← Anterior
-            </Link>
-          ) : (
-            <span className="page-btn arrow-btn disabled">← Anterior</span>
-          )}
-
-          <div className="page-numbers">
-            <span className="page-current">
-              Página {paginaAtual} de {totalPaginas}
-            </span>
-          </div>
-
-          {temProxima ? (
-            <Link
-              href={montarHref(paginaAtual + 1, search, lat, lon)}
-              className="page-btn arrow-btn"
-              aria-label="Próxima página"
-            >
-              Próxima →
-            </Link>
-          ) : (
-            <span className="page-btn arrow-btn disabled">Próxima →</span>
-          )}
-        </nav>
-      </div>
-    </section>
+    <Pagination
+      paginaAtual={paginaAtual}
+      totalPaginas={totalPaginas}
+      temAnterior={temAnterior}
+      temProxima={temProxima}
+      buildHref={(page) => montarHref(page, search, lat, lon)}
+      ariaLabel="Navegação da lista de igrejas"
+    />
   );
 }

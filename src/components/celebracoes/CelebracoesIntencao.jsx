@@ -1,8 +1,11 @@
-import Link from "next/link";
 import { getCelebracoes } from "@/services/api";
 import CelebracaoCard from "@/components/celebracoes/CelebracaoCard";
 import CelebracoesPaginacao from "@/components/celebracoes/CelebracoesPaginacao";
 import JsonLd from "@/components/seo/JsonLd";
+import Alert from "@/components/ui/Alert";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
 import "@/app/celebracoes/lista_celebracoes.css";
 
 export const DIAS_SEMANA = [
@@ -65,15 +68,18 @@ export default async function CelebracoesIntencao({
         {linksRelacionados.length > 0 && (
           <nav aria-label="Horários relacionados" className="related-links">
             {linksRelacionados.map((link) => (
-              <Link key={link.href} href={link.href} className="botao-detalhes">{link.label}</Link>
+              <Button
+                key={link.href}
+                href={link.href}
+                variant="secondary"
+                size="sm"
+              >
+                {link.label}
+              </Button>
             ))}
           </nav>
         )}
-        {erro && (
-          <div role="alert" className="form-alert alert-error">
-            {erro}
-          </div>
-        )}
+        {erro && <Alert variant="error">{erro}</Alert>}
         {results.length > 0 ? (
           <section className="grade-celebracoes">
             {results.map((celebracao) => (
@@ -86,11 +92,15 @@ export default async function CelebracoesIntencao({
           </section>
         ) : (
           !erro && (
-            <p className="empty-state">
-              Nenhum horário cadastrado para esta busca no momento. Veja{" "}
-              <Link href="/igrejas/">todas as igrejas de Teresina</Link> ou{" "}
-              <Link href="/celebracoes/">todas as celebrações</Link>.
-            </p>
+            <EmptyState
+              icon={<Icon name="calendar" size={28} />}
+              title="Nenhum horário encontrado"
+              description="Não há horários cadastrados para esta busca no momento. Você pode consultar todas as igrejas de Teresina ou ver todas as celebrações."
+              action="Ver igrejas"
+              actionHref="/igrejas/"
+              secondaryAction="Ver celebrações"
+              secondaryHref="/celebracoes/"
+            />
           )
         )}
         {faq.length > 0 && (

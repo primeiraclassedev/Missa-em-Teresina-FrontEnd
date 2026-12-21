@@ -1,31 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const semInscricao = () => () => {};
+const getServerSnapshot = () => null;
+
+function isoLocal(data) {
+  return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(
+    2,
+    "0"
+  )}-${String(data.getDate()).padStart(2, "0")}`;
+}
+
+function getHojeIso() {
+  return isoLocal(new Date());
+}
 
 export default function BadgeData({ proximaDataIso, proximaDataBr }) {
-  const textoPadrao = proximaDataBr ? proximaDataBr.slice(0, 5) : proximaDataIso || "";
-  const [label, setLabel] = useState(textoPadrao);
+  const textoPadrao = proximaDataBr
+    ? proximaDataBr.slice(0, 5)
+    : proximaDataIso || "";
 
-  useEffect(() => {
-    if (!proximaDataIso) return;
+  // No servidor usa o texto padrão; no cliente atualiza para "Hoje"/"Amanhã".
+  const hojeIso = useSyncExternalStore(
+    semInscricao,
+    getHojeIso,
+    getServerSnapshot
+  );
 
-    const hoje = new Date();
+  let label = textoPadrao;
+
+  if (proximaDataIso && hojeIso) {
     const amanha = new Date();
-    amanha.setDate(hoje.getDate() + 1);
+    amanha.setDate(amanha.getDate() + 1);
 
-    const isoLocal = (d) =>
-      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
-        d.getDate()
-      ).padStart(2, "0")}`;
-
-    if (proximaDataIso === isoLocal(hoje)) {
-      setLabel("Hoje");
+    if (proximaDataIso === hojeIso) {
+      label = "Hoje";
     } else if (proximaDataIso === isoLocal(amanha)) {
-      setLabel("Amanhã");
-    } else {
-      setLabel(textoPadrao);
+      label = "Amanhã";
     }
-  }, [proximaDataIso, textoPadrao]);
+  }
 
   return <>{label}</>;
 }

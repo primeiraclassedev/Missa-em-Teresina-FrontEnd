@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { canonicalUrl } from "@/config/site";
 import CelebracoesIntencao from "@/components/celebracoes/CelebracoesIntencao";
+import SkeletonPage from "@/components/ui/SkeletonPage";
 
 const TITULO = "Horários de Missa de Domingo em Teresina | Missa em Teresina";
 const DESCRICAO = "Todas as missas de domingo em Teresina (PI) por horário e bairro: manhã, tarde e noite nas igrejas e paróquias cadastradas.";
@@ -38,5 +39,9 @@ async function Conteudo({ searchParams }) {
 }
 
 export default function MissaDomingoPage({ searchParams }) {
-  return <Suspense fallback={<p className="loading-state">Carregando missas de domingo...</p>}><Conteudo searchParams={searchParams} /></Suspense>;
+  return (
+    <Suspense fallback={<SkeletonPage count={6} label="Carregando missas de domingo" />}>
+      <Conteudo searchParams={searchParams} />
+    </Suspense>
+  );
 }

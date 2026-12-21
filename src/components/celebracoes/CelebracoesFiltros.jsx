@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Button from "@/components/ui/Button";
+import { Field, Input, Select } from "@/components/ui/Field";
+import Icon from "@/components/ui/Icon";
 
 const CHAVE_TENTATIVA_GEO = "tentativaLocalizacaoCelebracoes";
 
-export default function CelebracoesFiltros({
-  filtrosAplicados,
-  opcoesFiltros,
-}) {
+function FiltrosConteudo({ filtrosAplicados, opcoesFiltros }) {
   const router = useRouter();
   const possuiLocalizacao = Boolean(filtrosAplicados?.possui_localizacao);
 
@@ -31,24 +30,7 @@ export default function CelebracoesFiltros({
   const [statusTexto, setStatusTexto] = useState("");
   const [statusErro, setStatusErro] = useState(false);
   const [localizando, setLocalizando] = useState(false);
-
-  // Mantém os inputs sincronizados quando a URL muda (ex: botão Limpar ou navegação)
-  useEffect(() => {
-    setDia(filtrosAplicados?.dia || "");
-    setHorarioInicio(filtrosAplicados?.horario_inicio || "");
-    setBairro(filtrosAplicados?.bairro || "");
-    setCategoria(filtrosAplicados?.categoria || "");
-    setLat(
-      filtrosAplicados?.latitude != null
-        ? String(filtrosAplicados.latitude)
-        : ""
-    );
-    setLng(
-      filtrosAplicados?.longitude != null
-        ? String(filtrosAplicados.longitude)
-        : ""
-    );
-  }, [filtrosAplicados]);
+  const autoTentouRef = useRef(false);
 
   function navegarComFiltros(overrides = {}) {
     const params = new URLSearchParams();
@@ -130,16 +112,19 @@ export default function CelebracoesFiltros({
     );
   }
 
-  // Solicita automaticamente apenas uma vez por aba
+  // Solicita automaticamente apenas uma vez por aba (fora do corpo do efeito).
   useEffect(() => {
-    if (possuiLocalizacao) return;
+    if (possuiLocalizacao || autoTentouRef.current) return;
     if (typeof window === "undefined") return;
 
     const jaTentou = sessionStorage.getItem(CHAVE_TENTATIVA_GEO);
-    if (!jaTentou) {
-      sessionStorage.setItem(CHAVE_TENTATIVA_GEO, "1");
-      solicitarLocalizacao(true);
-    }
+    if (jaTentou) return;
+
+    autoTentouRef.current = true;
+    sessionStorage.setItem(CHAVE_TENTATIVA_GEO, "1");
+
+    const timer = setTimeout(() => solicitarLocalizacao(true), 0);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [possuiLocalizacao]);
 
@@ -162,7 +147,7 @@ export default function CelebracoesFiltros({
       >
         <div className="localizacao-informacao">
           <span className="localizacao-icone" aria-hidden="true">
-            ◉
+            <Icon name="mapPin" size={22} />
           </span>
           <div>
             {possuiLocalizacao ? (
@@ -184,24 +169,26 @@ export default function CelebracoesFiltros({
             )}
           </div>
         </div>
-        <button
+        <Button
           type="button"
-          className="botao-localizacao"
           id="botao-localizacao"
-          disabled={localizando}
+          variant="secondary"
+          loading={localizando}
           onClick={() => solicitarLocalizacao(false)}
+          icon={<Icon name="mapPin" size={18} />}
         >
           {localizando
             ? "Localizando..."
             : possuiLocalizacao
             ? "Atualizar localização"
             : "Usar minha localização"}
-        </button>
+        </Button>
       </section>
 
       <p
         id="status-localizacao"
         className={`status-localizacao ${statusErro ? "status-erro" : ""}`}
+        role={statusErro ? "alert" : "status"}
         aria-live="polite"
       >
         {statusTexto}
@@ -221,82 +208,119 @@ export default function CelebracoesFiltros({
           id="formulario-filtros"
           className="formulario-filtros"
         >
-          {/* Dia */}
           <div className="campo-filtro">
-            <label htmlFor="dia">Dia da semana</label>
-            <select
-              name="dia"
-              id="dia"
-              value={dia}
-              onChange={(e) => setDia(e.target.value)}
-            >
-              <option value="">Próximas celebrações</option>
-              {dias.map((opcao) => (
-                <option key={opcao.valor} value={opcao.valor}>
-                  {opcao.label}
-                </option>
-              ))}
-            </select>
+            <Field id="dia" label="Dia da semana">
+              {(props) => (
+                <Select
+                  {...props}
+                  name="dia"
+                  value={dia}
+                  onChange={(e) => setDia(e.target.value)}
+                >
+                  <option value="">Próximas celebrações</option>
+                  {dias.map((opcao) => (
+                    <option key={opcao.valor} value={opcao.valor}>
+                      {opcao.label}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
           </div>
 
-          {/* Horário */}
           <div className="campo-filtro">
-            <label htmlFor="horario_inicio">A partir do horário</label>
-            <input
-              type="time"
-              name="horario_inicio"
-              id="horario_inicio"
-              value={horarioInicio}
-              onChange={(e) => setHorarioInicio(e.target.value)}
-            />
+            <Field id="horario_inicio" label="A partir do horário">
+              {(props) => (
+                <Input
+                  {...props}
+                  type="time"
+                  name="horario_inicio"
+                  value={horarioInicio}
+                  onChange={(e) => setHorarioInicio(e.target.value)}
+                />
+              )}
+            </Field>
           </div>
 
-          {/* Bairro */}
           <div className="campo-filtro">
-            <label htmlFor="bairro">Bairro da igreja</label>
-            <select
-              name="bairro"
-              id="bairro"
-              value={bairro}
-              onChange={(e) => setBairro(e.target.value)}
-            >
-              <option value="">Todos os bairros</option>
-              {bairros.map((itemBairro) => (
-                <option key={itemBairro} value={itemBairro}>
-                  {itemBairro}
-                </option>
-              ))}
-            </select>
+            <Field id="bairro" label="Bairro da igreja">
+              {(props) => (
+                <Select
+                  {...props}
+                  name="bairro"
+                  value={bairro}
+                  onChange={(e) => setBairro(e.target.value)}
+                >
+                  <option value="">Todos os bairros</option>
+                  {bairros.map((itemBairro) => (
+                    <option key={itemBairro} value={itemBairro}>
+                      {itemBairro}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
           </div>
 
-          {/* Categoria */}
           <div className="campo-filtro">
-            <label htmlFor="categoria">Tipo de celebração</label>
-            <select
-              name="categoria"
-              id="categoria"
-              value={categoria}
-              onChange={(e) => setCategoria(e.target.value)}
-            >
-              <option value="">Todos os tipos</option>
-              {categorias.map((opcao) => (
-                <option key={opcao.valor} value={opcao.valor}>
-                  {opcao.label}
-                </option>
-              ))}
-            </select>
+            <Field id="categoria" label="Tipo de celebração">
+              {(props) => (
+                <Select
+                  {...props}
+                  name="categoria"
+                  value={categoria}
+                  onChange={(e) => setCategoria(e.target.value)}
+                >
+                  <option value="">Todos os tipos</option>
+                  {categorias.map((opcao) => (
+                    <option key={opcao.valor} value={opcao.valor}>
+                      {opcao.label}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
           </div>
 
           <div className="acoes-filtros">
-            <button type="submit" className="botao-filtrar">
+            <Button type="submit" className="botao-filtrar" fullWidth>
               Buscar celebrações
-            </button>
-            <Link href="/celebracoes" className="botao-secundario">
+            </Button>
+            <Button
+              href="/celebracoes"
+              variant="secondary"
+              className="botao-secundario"
+            >
               Limpar
-            </Link>
+            </Button>
           </div>
         </form>
       </section>
     </>
+  );
+}
+
+/**
+ * A `key` abaixo remonta o formulário sempre que os filtros aplicados mudam
+ * (ex.: botão Limpar ou navegação), mantendo os campos sincronizados com a URL
+ * sem precisar de setState dentro de useEffect.
+ */
+export default function CelebracoesFiltros({ filtrosAplicados, opcoesFiltros }) {
+  const assinatura = JSON.stringify({
+    dia: filtrosAplicados?.dia || "",
+    horario_inicio: filtrosAplicados?.horario_inicio || "",
+    bairro: filtrosAplicados?.bairro || "",
+    categoria: filtrosAplicados?.categoria || "",
+    lat: filtrosAplicados?.latitude ?? null,
+    lng: filtrosAplicados?.longitude ?? null,
+    possui: Boolean(filtrosAplicados?.possui_localizacao),
+  });
+
+  return (
+    <FiltrosConteudo
+      key={assinatura}
+      filtrosAplicados={filtrosAplicados}
+      opcoesFiltros={opcoesFiltros}
+    />
   );
 }

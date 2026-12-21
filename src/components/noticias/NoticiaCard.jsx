@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { IMAGEM_PADRAO_NOTICIA } from "@/config/site";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 
 export default function NoticiaCard({ noticia }) {
   function handleImageError(event) {
@@ -12,7 +14,7 @@ export default function NoticiaCard({ noticia }) {
   }
 
   return (
-    <div className="church-app-card">
+    <article className="church-app-card">
       <div className="card-image-wrapper">
         <Link
           href={`/noticias/${noticia.id}`}
@@ -30,8 +32,7 @@ export default function NoticiaCard({ noticia }) {
 
       <div className="card-body">
         <span className="card-neighborhood">
-          <i className="far fa-calendar-alt" aria-hidden="true"></i>{" "}
-          {noticia.dataFormatada}
+          <Icon name="calendar" size={14} /> {noticia.dataFormatada}
         </span>
 
         <h3 className="card-title">
@@ -40,13 +41,14 @@ export default function NoticiaCard({ noticia }) {
       </div>
 
       <div className="card-footer">
-        <Link
+        <Button
           href={`/noticias/${noticia.id}`}
-          className="btn btn-outline-primary full-width"
+          variant="secondary"
+          fullWidth
         >
           Ler notícia
-        </Link>
+        </Button>
       </div>
-    </div>
+    </article>
   );
 }

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import BadgeData from "./BadgeData";
+import Button from "./ui/Button";
+import Icon from "./ui/Icon";
 
 const IMAGEM_PADRAO = "/img/logo_missa_em_teresina.png";
 
@@ -51,17 +53,7 @@ export default function MissaCard({ missa }) {
 
       <div className="missa-card__content">
         <div className="missa-card__time">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-          >
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
+          <Icon name="clock" size={16} />
           <span>{missa.horario}</span>
         </div>
 
@@ -78,20 +70,22 @@ export default function MissaCard({ missa }) {
         </div>
 
         <div className="missa-card__actions">
-          <Link
+          <Button
             href={`/igrejas/${missa.slug}`}
-            className="btn-action btn-action--secondary"
+            variant="secondary"
+            size="sm"
+            icon={<Icon name="clock" size={15} />}
           >
             Horários
-          </Link>
-          <a
+          </Button>
+          <Button
             href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-action btn-action--primary"
+            external
+            size="sm"
+            icon={<Icon name="mapPin" size={15} />}
           >
             Mapa
-          </a>
+          </Button>
         </div>
       </div>
     </article>

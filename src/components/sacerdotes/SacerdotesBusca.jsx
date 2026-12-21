@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 
 export default function SacerdotesBusca({ buscaInicial = "" }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [termo, setTermo] = useState(buscaInicial);
-
-  useEffect(() => {
-    setTermo(buscaInicial);
-  }, [buscaInicial]);
 
   function handleSubmit(event) {
     event.preventDefault();
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
 
     if (termo.trim() !== "") {
       params.set("q", termo.trim());
@@ -38,20 +35,9 @@ export default function SacerdotesBusca({ buscaInicial = "" }) {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="search-form">
+        <form onSubmit={handleSubmit} className="search-form" role="search">
           <div className="search-input-wrapper">
-            <svg
-              className="search-icon"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+            <Icon name="search" size={20} className="search-icon" />
 
             <input
               type="text"
@@ -59,12 +45,10 @@ export default function SacerdotesBusca({ buscaInicial = "" }) {
               value={termo}
               onChange={(e) => setTermo(e.target.value)}
               placeholder="Buscar sacerdote por nome..."
-              aria-label="Buscar sacerdote"
+              aria-label="Buscar sacerdote por nome"
             />
 
-            <button type="submit" className="btn btn-gold">
-              Buscar
-            </button>
+            <Button type="submit">Buscar</Button>
           </div>
         </form>
       </div>

@@ -2,10 +2,13 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getIgrejaPorSlug, getCelebracoesPorIgreja } from "@/services/api";
-import CompartilharIgreja from "@/components/igrejas/CompartilharIgreja";
 import { siteUrl, mediaUrl, IMAGEM_OG_PADRAO } from "@/config/site";
+import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import ShareButtons from "@/components/ui/ShareButtons";
+import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 import "./igreja.css";
-import "./share-buttons.css";
 
 function formatarHorario(horario) {
   if (!horario) return "";
@@ -118,9 +121,33 @@ export async function generateMetadata({ params }) {
 
 function IgrejaFallback() {
   return (
-    <section className="church-details section-padding">
+    <section
+      className="church-details section-padding"
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando informações da igreja"
+    >
       <div className="container">
-        <p className="loading-state">Carregando informações da igreja...</p>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            marginBottom: 32,
+          }}
+        >
+          <Skeleton height="0.85rem" width="18%" />
+          <Skeleton height="2.6rem" width="60%" />
+          <Skeleton height="1rem" width="45%" />
+        </div>
+        <div className="church-main-grid">
+          <div className="church-info-column">
+            <Skeleton height="320px" radius="var(--radius-xl)" />
+          </div>
+          <div className="church-schedule-column">
+            <Skeleton height="320px" radius="var(--radius-xl)" />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -206,13 +233,15 @@ async function IgrejaConteudo({ params }) {
       <section className="church-hero" style={heroStyle}>
         <div className="container">
           <div className="church-hero-content">
-            <span className="church-category">{tipoLabel}</span>
+            <Badge variant="accent" className="church-category">
+              {tipoLabel}
+            </Badge>
 
             <h1 className="church-name">{igreja.nome}</h1>
 
             <div className="church-location-brief">
               <p>
-                📍 {igreja.endereco}
+                {igreja.endereco}
                 {igreja.bairro ? ` - ${igreja.bairro}` : ""}
                 {igreja.cidade ? ` | ${igreja.cidade}` : ""}
               </p>
@@ -220,29 +249,22 @@ async function IgrejaConteudo({ params }) {
 
             {igreja.maps && (
               <div className="church-hero-actions">
-                <a
+                <Button
                   href={igreja.maps}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-gold"
+                  external
+                  icon={<Icon name="mapPin" size={18} />}
                 >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
                   Ver no Google Maps
-                </a>
+                </Button>
               </div>
             )}
 
-            <CompartilharIgreja nomeIgreja={igreja.nome} />
+            <div id="igreja">
+              <ShareButtons
+                text={`Conheça a ${igreja.nome}`}
+                twitterText={`Conheça a ${igreja.nome}.`}
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -258,8 +280,8 @@ async function IgrejaConteudo({ params }) {
 
                 {Array.isArray(igreja.clerigos) && igreja.clerigos.length > 0 && (
                   <div className="info-item">
-                    <span className="info-icon">
-                      <i className="fa-solid fa-person-praying"></i>
+                    <span className="info-icon" aria-hidden="true">
+                      <Icon name="praying" size={20} />
                     </span>
 
                     <div className="clerigos-block">
@@ -274,7 +296,7 @@ async function IgrejaConteudo({ params }) {
                           >
                             <span className="clerigo-name">{clerigo.nome}</span>
                             <span className="clerigo-action">
-                              Ver <i className="fa-solid fa-chevron-right"></i>
+                              Ver <Icon name="chevronRight" size={14} />
                             </span>
                           </Link>
                         ))}
@@ -285,7 +307,9 @@ async function IgrejaConteudo({ params }) {
 
                 {igreja.telefone && (
                   <div className="info-item">
-                    <span className="info-icon">📞</span>
+                    <span className="info-icon" aria-hidden="true">
+                      <Icon name="phone" size={20} />
+                    </span>
                     <div>
                       <strong>Telefone(s)</strong>
                       <p>{igreja.telefone}</p>
@@ -294,8 +318,8 @@ async function IgrejaConteudo({ params }) {
                 )}
 
                 <div className="info-item">
-                  <span className="info-icon">
-                    <i className="fa-solid fa-church"></i>
+                  <span className="info-icon" aria-hidden="true">
+                    <Icon name="church" size={20} />
                   </span>
                   <div>
                     <strong>Endereço</strong>
@@ -309,7 +333,9 @@ async function IgrejaConteudo({ params }) {
 
                 {igreja.email && (
                   <div className="info-item">
-                    <span className="info-icon">✉️</span>
+                    <span className="info-icon" aria-hidden="true">
+                      <Icon name="mail" size={20} />
+                    </span>
                     <div>
                       <strong>E-mail</strong>
                       <p>
@@ -320,7 +346,9 @@ async function IgrejaConteudo({ params }) {
                 )}
 
                 <div className="info-item">
-                  <span className="info-icon">🚪</span>
+                  <span className="info-icon" aria-hidden="true">
+                    <Icon name="door" size={20} />
+                  </span>
                   <div>
                     <strong>Aberta ao público</strong>
                     <p>{igreja.aberta_ao_publico ? "Sim" : "Não"}</p>
@@ -339,9 +367,9 @@ async function IgrejaConteudo({ params }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="social-btn instagram"
-                        aria-label="Instagram"
+                        aria-label="Instagram (abre em nova aba)"
                       >
-                        <i className="fa-brands fa-instagram fa-2x"></i>
+                        <Icon name="instagram" size={26} />
                       </a>
                     )}
 
@@ -351,9 +379,9 @@ async function IgrejaConteudo({ params }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="social-btn facebook_meta"
-                        aria-label="Facebook"
+                        aria-label="Facebook (abre em nova aba)"
                       >
-                        <i className="fa-brands fa-facebook fa-2x"></i>
+                        <Icon name="facebook" size={26} />
                       </a>
                     )}
 
@@ -363,9 +391,9 @@ async function IgrejaConteudo({ params }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="social-btn whatsapp"
-                        aria-label="WhatsApp"
+                        aria-label="WhatsApp (abre em nova aba)"
                       >
-                        <i className="fa-brands fa-whatsapp fa-2x"></i>
+                        <Icon name="whatsapp" size={26} />
                       </a>
                     )}
 
@@ -375,9 +403,9 @@ async function IgrejaConteudo({ params }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="social-btn youtube"
-                        aria-label="YouTube"
+                        aria-label="YouTube (abre em nova aba)"
                       >
-                        <i className="fa-brands fa-youtube fa-2x"></i>
+                        <Icon name="youtube" size={26} />
                       </a>
                     )}
 
@@ -387,9 +415,9 @@ async function IgrejaConteudo({ params }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="social-btn site"
-                        aria-label="Site oficial"
+                        aria-label="Site oficial (abre em nova aba)"
                       >
-                        <i className="fa-solid fa-globe fa-2x"></i>
+                        <Icon name="globe" size={26} />
                       </a>
                     )}
                   </div>
@@ -401,7 +429,7 @@ async function IgrejaConteudo({ params }) {
             <div className="church-schedule-column">
               <div className="schedule-container">
                 <div className="schedule-header">
-                  <span className="icon">🕒</span>
+                  <Icon name="clock" size={22} aria-hidden="true" />
                   <h2>Horários das Celebrações</h2>
                 </div>
 
@@ -457,14 +485,14 @@ async function IgrejaConteudo({ params }) {
                     ></iframe>
 
                     {igreja.maps && (
-                      <a
+                      <Button
                         href={igreja.maps}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-gold full-width"
+                        external
+                        fullWidth
+                        icon={<Icon name="navigation" size={16} />}
                       >
                         Como chegar
-                      </a>
+                      </Button>
                     )}
                   </div>
                 )}

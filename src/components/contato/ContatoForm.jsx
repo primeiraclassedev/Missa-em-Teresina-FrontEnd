@@ -2,56 +2,107 @@
 
 import { useState } from "react";
 import { enviarContato } from "@/services/api";
+import Alert from "@/components/ui/Alert";
+import Button from "@/components/ui/Button";
+import { Field, Input, Textarea } from "@/components/ui/Field";
 
-const estadoInicial = {
+const ESTADO_INICIAL = {
   nome: "",
   email: "",
   telefone: "",
   mensagem: "",
 };
 
-export default function ContatoForm() {
-  const [formData, setFormData] = useState(estadoInicial);
+function extrairErrosCampo(details) {
+  if (!details || typeof details !== "object") return {};
+  const base =
+    details.contato && typeof details.contato === "object"
+      ? details.contato
+      : details;
+  const erros = {};
+  for (const campo of ["nome", "email", "telefone", "mensagem"]) {
+    const valor = base[campo];
+    if (Array.isArray(valor) && valor[0]) erros[campo] = String(valor[0]);
+    else if (typeof valor === "string" && valor) erros[campo] = valor;
+  }
+  return erros;
+}
+
+function validar(formData) {
+  const erros = {};
+  if (!formData.nome.trim()) {
+    erros.nome = "Informe seu nome.";
+  }
+  if (formData.email.trim() && !/^\S+@\S+\.\S+$/.test(formData.email.trim())) {
+    erros.email = "Informe um e-mail válido.";
+  }
+  if (!formData.email.trim() && !formData.telefone.trim()) {
+    erros.email = "Informe pelo menos um meio de contato: e-mail ou telefone.";
+  }
+  if (!formData.mensagem.trim()) {
+    erros.mensagem = "A mensagem não pode ficar vazia.";
+  }
+  return erros;
+}
+
+/**
+ * Formulário de contato único, usado na Home (ContactSection) e em /contato.
+ */
+export default function ContatoForm({ idPrefix = "contato", className = "" }) {
+  const [formData, setFormData] = useState(ESTADO_INICIAL);
   const [enviando, setEnviando] = useState(false);
   const [status, setStatus] = useState({ tipo: "", texto: "" });
   const [errosCampo, setErrosCampo] = useState({});
 
+  const id = (campo) => `${idPrefix}-${campo}`;
+
   function handleChange(event) {
     const { name, value } = event.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
 
-    // Limpa o erro específico do campo enquanto o usuário digita
     if (errosCampo[name]) {
       setErrosCampo((prev) => {
-        const novosErros = { ...prev };
-        delete novosErros[name];
-        return novosErros;
+        const novos = { ...prev };
+        delete novos[name];
+        return novos;
       });
     }
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setEnviando(true);
     setStatus({ tipo: "", texto: "" });
+
+    const errosValidacao = validar(formData);
+    if (Object.keys(errosValidacao).length > 0) {
+      setErrosCampo(errosValidacao);
+      setStatus({
+        tipo: "erro",
+        texto: "Revise os campos destacados antes de enviar.",
+      });
+      return;
+    }
+
     setErrosCampo({});
+    setEnviando(true);
 
     try {
-      await enviarContato(formData);
+      await enviarContato({
+        nome: formData.nome.trim(),
+        email: formData.email.trim() || null,
+        telefone: formData.telefone.trim() || null,
+        mensagem: formData.mensagem.trim(),
+      });
       setStatus({
         tipo: "sucesso",
         texto: "Mensagem enviada com sucesso! Em breve entraremos em contato.",
       });
-      setFormData(estadoInicial);
+      setFormData(ESTADO_INICIAL);
     } catch (error) {
-      // Aproveita error.details retornado pelo enviarContato (DRF)
-      if (error.details && typeof error.details === "object") {
-        setErrosCampo(error.details);
+      const errosServidor = extrairErrosCampo(error.details);
+      if (Object.keys(errosServidor).length > 0) {
+        setErrosCampo(errosServidor);
       }
-
       setStatus({
         tipo: "erro",
         texto:
@@ -64,104 +115,86 @@ export default function ContatoForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="main-contact-form" noValidate={false}>
+    <form
+      onSubmit={handleSubmit}
+      className={`ui-form ${className}`.trim()}
+      noValidate
+    >
       {status.texto && (
-        <div
-          className={`form-alert ${
-            status.tipo === "sucesso" ? "alert-success" : "alert-error"
-          }`}
-          role="alert"
-        >
+        <Alert variant={status.tipo === "sucesso" ? "success" : "error"}>
           {status.texto}
-        </div>
+        </Alert>
       )}
 
-      <div className="form-row">
-        <div className="form-group">
-          <label htmlFor="nome">Nome completo</label>
-          <input
+      <Field id={id("nome")} label="Nome completo" error={errosCampo.nome} required>
+        {(props) => (
+          <Input
+            {...props}
             type="text"
-            id="nome"
             name="nome"
+            autoComplete="name"
             placeholder="Ex.: João Silva"
             value={formData.nome}
             onChange={handleChange}
-            required
             disabled={enviando}
           />
-          {errosCampo.nome?.[0] && (
-            <small className="field-error">
-              {errosCampo.nome[0]}
-            </small>
-          )}
-        </div>
-      </div>
-
-      <div className="form-row flex-row">
-        <div className="form-group">
-          <label htmlFor="email">E-mail</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="seu@email.com"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            disabled={enviando}
-          />
-          {errosCampo.email?.[0] && (
-            <small className="field-error">
-              {errosCampo.email[0]}
-            </small>
-          )}
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="telefone">Telefone</label>
-          <input
-            type="tel"
-            id="telefone"
-            name="telefone"
-            placeholder="(86) 99999-9999"
-            value={formData.telefone}
-            onChange={handleChange}
-            disabled={enviando}
-          />
-          {errosCampo.telefone?.[0] && (
-            <small className="field-error">
-              {errosCampo.telefone[0]}
-            </small>
-          )}
-        </div>
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="mensagem">Mensagem</label>
-        <textarea
-          id="mensagem"
-          name="mensagem"
-          rows={6}
-          placeholder="Como podemos ajudar?"
-          value={formData.mensagem}
-          onChange={handleChange}
-          required
-          disabled={enviando}
-        />
-        {errosCampo.mensagem?.[0] && (
-          <small className="field-error">
-            {errosCampo.mensagem[0]}
-          </small>
         )}
+      </Field>
+
+      <div className="ui-form__row">
+        <Field id={id("email")} label="E-mail" error={errosCampo.email}>
+          {(props) => (
+            <Input
+              {...props}
+              type="email"
+              name="email"
+              autoComplete="email"
+              placeholder="seu@email.com"
+              value={formData.email}
+              onChange={handleChange}
+              disabled={enviando}
+            />
+          )}
+        </Field>
+
+        <Field id={id("telefone")} label="Telefone" error={errosCampo.telefone}>
+          {(props) => (
+            <Input
+              {...props}
+              type="tel"
+              name="telefone"
+              autoComplete="tel"
+              placeholder="(86) 99999-9999"
+              value={formData.telefone}
+              onChange={handleChange}
+              disabled={enviando}
+            />
+          )}
+        </Field>
       </div>
 
-      <button
-        type="submit"
-        className="btn btn-gold full-width"
-        disabled={enviando}
+      <Field
+        id={id("mensagem")}
+        label="Mensagem"
+        error={errosCampo.mensagem}
+        required
       >
-        {enviando ? "Enviando..." : "Enviar mensagem"}
-      </button>
+        {(props) => (
+          <Textarea
+            {...props}
+            name="mensagem"
+            rows={6}
+            placeholder="Como podemos ajudar?"
+            value={formData.mensagem}
+            onChange={handleChange}
+            disabled={enviando}
+          />
+        )}
+      </Field>
+
+      <Button type="submit" loading={enviando} loadingText="Enviando..." fullWidth>
+        Enviar mensagem
+      </Button>
     </form>
   );
 }

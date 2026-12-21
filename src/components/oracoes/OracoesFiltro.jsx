@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { Field, Select } from "@/components/ui/Field";
 
 export default function OracoesFiltro({ categorias, categoriaSelecionada }) {
   const router = useRouter();
@@ -21,20 +22,23 @@ export default function OracoesFiltro({ categorias, categoriaSelecionada }) {
           <h3 className="lp-sidebar-title">Categorias</h3>
           <form method="get" action="/oracoes" className="lp-sidebar-form">
             <div className="lp-form-group">
-              <label htmlFor="categoria-select">Selecione para filtrar:</label>
-              <select
-                name="categoria"
-                id="categoria-select"
-                value={categoriaSelecionada}
-                onChange={handleChange}
-              >
-                <option value="">Todas as categorias</option>
-                {categorias.map((categoria) => (
-                  <option key={categoria} value={categoria}>
-                    {categoria}
-                  </option>
-                ))}
-              </select>
+              <Field id="categoria-select" label="Selecione para filtrar:">
+                {(props) => (
+                  <Select
+                    {...props}
+                    name="categoria"
+                    value={categoriaSelecionada}
+                    onChange={handleChange}
+                  >
+                    <option value="">Todas as categorias</option>
+                    {categorias.map((categoria) => (
+                      <option key={categoria} value={categoria}>
+                        {categoria}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
             </div>
           </form>
         </section>

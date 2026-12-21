@@ -3,13 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { mediaUrl } from "@/config/site";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 
 export default function SacerdoteCard({ sacerdote }) {
   const imagemInicial = mediaUrl(sacerdote.foto_url);
   const [imgErro, setImgErro] = useState(false);
 
   return (
-    <div className="church-app-card">
+    <article className="church-app-card">
       <div className="card-image-wrapper">
         <Link
           href={`/sacerdotes/${sacerdote.slug}`}
@@ -24,11 +26,8 @@ export default function SacerdoteCard({ sacerdote }) {
               onError={() => setImgErro(true)}
             />
           ) : (
-            <div className="card-image-placeholder">
-              <i
-                className="fa-solid fa-user placeholder-icon"
-                aria-hidden="true"
-              ></i>
+            <div className="card-image-placeholder" aria-hidden="true">
+              <Icon name="user" size={45} />
             </div>
           )}
         </Link>
@@ -45,13 +44,14 @@ export default function SacerdoteCard({ sacerdote }) {
       </div>
 
       <div className="card-footer">
-        <Link
+        <Button
           href={`/sacerdotes/${sacerdote.slug}`}
-          className="btn btn-outline-primary full-width"
+          variant="secondary"
+          fullWidth
         >
           Ver detalhes
-        </Link>
+        </Button>
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,7 +1,11 @@
 import { getUltimasNoticias } from "@/services/api";
 import NoticiaCard from "@/components/noticias/NoticiaCard";
+import Alert from "@/components/ui/Alert";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
 import { siteUrl, WP_SITE_URL, IMAGEM_OG_PADRAO } from "@/config/site";
-import "./igrejas.css";
+import "../igrejas/igrejas.css";
 import "./noticias.css";
 
 const URL_PAGINA = siteUrl("/noticias/");
@@ -69,11 +73,7 @@ export default async function NoticiasPage() {
 
       <section className="church-grid-section section-padding">
         <div className="container">
-          {erro && (
-            <div role="alert" className="form-alert alert-error">
-              {erro}
-            </div>
-          )}
+          {erro && <Alert variant="error">{erro}</Alert>}
 
           {/* GRID DE NOTÍCIAS */}
           {noticias.length > 0 ? (
@@ -84,23 +84,25 @@ export default async function NoticiasPage() {
             </div>
           ) : (
             !erro && (
-              <p className="empty-state">
-                Nenhuma notícia encontrada no momento.
-              </p>
+              <EmptyState
+                icon={<Icon name="book" size={28} />}
+                title="Nenhuma notícia encontrada"
+                description="Não há notícias publicadas no momento. Enquanto isso, você pode acompanhar as notícias direto no portal da Arquidiocese."
+                action="Ver no portal da Arquidiocese"
+                actionHref={`${WP_SITE_URL}/category/noticias/`}
+              />
             )
           )}
 
           {/* CTA PARA O SITE DA ARQUIDIOCESE */}
           <div className="more-news-action">
-            <a
+            <Button
               href={`${WP_SITE_URL}/category/noticias/`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-archive"
+              external
+              iconRight={<Icon name="externalLink" size={16} />}
             >
               Ver mais notícias no site da Arquidiocese
-              <i className="fas fa-external-link-alt" aria-hidden="true"></i>
-            </a>
+            </Button>
           </div>
         </div>
       </section>

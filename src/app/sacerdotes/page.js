@@ -3,6 +3,10 @@ import { getSacerdotes } from "@/services/api";
 import SacerdoteCard from "@/components/sacerdotes/SacerdoteCard";
 import SacerdotesBusca from "@/components/sacerdotes/SacerdotesBusca";
 import SacerdotesPaginacao from "@/components/sacerdotes/SacerdotesPaginacao";
+import SkeletonPage from "@/components/ui/SkeletonPage";
+import Alert from "@/components/ui/Alert";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "../igrejas/igrejas.css";
 
@@ -48,18 +52,6 @@ export const metadata = {
   },
 };
 
-function SacerdotesFallback() {
-  return (
-    <div className="church-list-page">
-      <section className="church-grid-section section-padding">
-        <div className="container">
-          <p className="loading-state">Carregando sacerdotes...</p>
-        </div>
-      </section>
-    </div>
-  );
-}
-
 async function SacerdotesConteudo({ searchParams }) {
   const params = await searchParams;
   const page = Math.max(1, Number(params?.page) || 1);
@@ -77,15 +69,11 @@ async function SacerdotesConteudo({ searchParams }) {
 
   return (
     <div className="church-list-page">
-      <SacerdotesBusca buscaInicial={q} />
+      <SacerdotesBusca key={q} buscaInicial={q} />
 
       <section className="church-grid-section section-padding">
         <div className="container">
-          {erro && (
-            <div role="alert" className="form-alert alert-error">
-              {erro}
-            </div>
-          )}
+          {erro && <Alert variant="error">{erro}</Alert>}
 
           {results.length > 0 ? (
             <div className="church-app-grid">
@@ -95,9 +83,17 @@ async function SacerdotesConteudo({ searchParams }) {
             </div>
           ) : (
             !erro && (
-              <p className="empty-state">
-                {mensagem || "Nenhum sacerdote encontrado para sua busca."}
-              </p>
+              <EmptyState
+                icon={<Icon name="user" size={30} />}
+                title="Nenhum sacerdote encontrado"
+                description={
+                  mensagem || "Nenhum sacerdote encontrado para sua busca."
+                }
+                action={q ? "Limpar busca" : "Ver igrejas"}
+                actionHref={q ? "/sacerdotes/" : "/igrejas/"}
+                secondaryAction={q ? "Ver igrejas" : "Voltar ao início"}
+                secondaryHref={q ? "/igrejas/" : "/"}
+              />
             )
           )}
         </div>
@@ -116,7 +112,9 @@ async function SacerdotesConteudo({ searchParams }) {
 
 export default function SacerdotesPage({ searchParams }) {
   return (
-    <Suspense fallback={<SacerdotesFallback />}>
+    <Suspense
+      fallback={<SkeletonPage count={6} label="Carregando sacerdotes" />}
+    >
       <SacerdotesConteudo searchParams={searchParams} />
     </Suspense>
   );

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { canonicalUrl } from "@/config/site";
 import CelebracoesIntencao from "@/components/celebracoes/CelebracoesIntencao";
+import SkeletonPage from "@/components/ui/SkeletonPage";
 
 const TITULO = "Horários de Confissão em Teresina — Onde se Confessar | Missa em Teresina";
 const DESCRICAO = "Igrejas de Teresina (PI) com horário de confissão: dias, horários e endereço. Prepare-se com o exame de consciência.";
@@ -38,5 +39,9 @@ async function Conteudo({ searchParams }) {
 }
 
 export default function ConfissaoPage({ searchParams }) {
-  return <Suspense fallback={<p className="loading-state">Carregando horários de confissão...</p>}><Conteudo searchParams={searchParams} /></Suspense>;
+  return (
+    <Suspense fallback={<SkeletonPage count={6} label="Carregando horários de confissão" />}>
+      <Conteudo searchParams={searchParams} />
+    </Suspense>
+  );
 }

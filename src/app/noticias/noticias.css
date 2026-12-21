@@ -60,3 +60,30 @@
         font-size: 0.95rem;
     }
 }
+
+/* ==========================================================================
+   REDESIGN VISUAL — Notícias
+   ========================================================================== */
+
+.more-news-action {
+    margin-top: 46px;
+    padding-bottom: 0;
+}
+
+.btn-archive {
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--primary);
+    border: 1px solid var(--accent);
+    box-shadow: none;
+    padding: 14px 32px;
+    font-size: 0.95rem;
+}
+
+.btn-archive:hover {
+    background: var(--primary);
+    color: #f8f3e9;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}

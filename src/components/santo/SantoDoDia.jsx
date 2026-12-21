@@ -1,10 +1,12 @@
 import Link from "next/link";
-import ShareButtons from "@/components/santo/ShareButtons";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import ShareButtons from "@/components/ui/ShareButtons";
 import formatarData from "@/utils/formatarData";
 
 export default function SantoDoDia({ santo }) {
   return (
-    <div className="liturgia-page">
+    <div className="liturgia-page liturgia-page--santo">
       {/* SECTION HERO */}
       <section className="lp-hero">
         <div className="lp-container">
@@ -12,7 +14,10 @@ export default function SantoDoDia({ santo }) {
             <span className="lp-tagline">{formatarData(santo.data)}</span>
             <h1 className="lp-hero-title">{santo.nome}</h1>
 
-            <ShareButtons />
+            <ShareButtons
+              text="Conheça o Santo do Dia"
+              twitterText="Conheça o Santo do Dia."
+            />
 
             <form method="get" action="/santo-do-dia" className="lp-date-form">
               <label htmlFor="lp-data-santo">
@@ -23,7 +28,7 @@ export default function SantoDoDia({ santo }) {
                   type="date"
                   id="lp-data-santo"
                   name="data"
-                  defaultValue={(santo.data) || ""}
+                  defaultValue={santo.data || ""}
                 />
                 <button type="submit">Consultar</button>
                 <Link href="/santo-do-dia" className="lp-date-reset">
@@ -59,13 +64,15 @@ export default function SantoDoDia({ santo }) {
 
           {santo.fonte_url && (
             <div className="lp-source">
-              <a
+              <Button
                 href={santo.fonte_url}
-                target="_blank"
-                rel="noopener noreferrer"
+                external
+                variant="secondary"
+                size="sm"
+                iconRight={<Icon name="externalLink" size={16} />}
               >
                 Ver fonte original
-              </a>
+              </Button>
             </div>
           )}
         </article>

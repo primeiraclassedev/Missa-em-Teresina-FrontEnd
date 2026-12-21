@@ -1,5 +1,8 @@
-import Link from "next/link";
 import { gerarResumo } from "@/services/oracoes";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
+import Pagination from "@/components/ui/Pagination";
 
 function montarUrlPagina(page, categoria) {
   const params = new URLSearchParams();
@@ -17,11 +20,13 @@ export default function OracoesLista({
   if (!itens.length) {
     return (
       <article className="lp-content-column">
-        <div className="lp-list-wrapper">
-          <p className="empty-state">
-              Nenhuma oração encontrada para esta categoria.
-            </p>
-        </div>
+        <EmptyState
+          icon={<Icon name="book" size={28} />}
+          title="Nenhuma oração encontrada"
+          description="Não encontramos orações para esta categoria. Escolha outra categoria ao lado ou veja todas as orações disponíveis."
+          action="Ver todas as orações"
+          actionHref="/oracoes/"
+        />
       </article>
     );
   }
@@ -38,59 +43,26 @@ export default function OracoesLista({
             <h2 className="lp-reading-title">{oracao.titulo}</h2>
             <p className="lp-reading-excerpt">{gerarResumo(oracao.texto)}</p>
 
-            <Link href={`/oracoes/${oracao.slug}`} className="lp-btn-rezar">
-              Rezar Agora <i className="fas fa-chevron-right" />
-            </Link>
+            <Button
+              href={`/oracoes/${oracao.slug}`}
+              size="sm"
+              iconRight={<Icon name="chevronRight" size={16} />}
+            >
+              Rezar agora
+            </Button>
           </section>
         ))}
       </div>
 
       {/* PAGINAÇÃO */}
-      {totalPaginas > 1 && (
-        <nav className="lp-pagination" aria-label="Navegação de páginas">
-          <div className="lp-pagination__controls">
-            {paginaAtual > 1 && (
-              <>
-                <Link
-                  href={montarUrlPagina(1, categoriaSelecionada)}
-                  className="lp-page-link"
-                  title="Primeira Página"
-                >
-                  <i className="fas fa-angle-double-left" />
-                </Link>
-                <Link
-                  href={montarUrlPagina(paginaAtual - 1, categoriaSelecionada)}
-                  className="lp-page-link"
-                >
-                  Anterior
-                </Link>
-              </>
-            )}
-
-            <span className="lp-page-current">
-              {paginaAtual} / {totalPaginas}
-            </span>
-
-            {paginaAtual < totalPaginas && (
-              <>
-                <Link
-                  href={montarUrlPagina(paginaAtual + 1, categoriaSelecionada)}
-                  className="lp-page-link"
-                >
-                  Próxima
-                </Link>
-                <Link
-                  href={montarUrlPagina(totalPaginas, categoriaSelecionada)}
-                  className="lp-page-link"
-                  title="Última Página"
-                >
-                  <i className="fas fa-angle-double-right" />
-                </Link>
-              </>
-            )}
-          </div>
-        </nav>
-      )}
+      <Pagination
+        paginaAtual={paginaAtual}
+        totalPaginas={totalPaginas}
+        temAnterior={paginaAtual > 1}
+        temProxima={paginaAtual < totalPaginas}
+        buildHref={(page) => montarUrlPagina(page, categoriaSelecionada)}
+        ariaLabel="Navegação das orações"
+      />
     </article>
   );
 }

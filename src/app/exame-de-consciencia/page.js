@@ -1,8 +1,7 @@
-import ShareButtons from "@/components/exame/ShareButtons";
+import ShareButtons from "@/components/ui/ShareButtons";
 import ExameInterativo from "@/components/exame/ExameInterativo";
 import { siteUrl, mediaUrl } from "@/config/site";
 import "./exame.css";
-import "./share-buttons.css";
 
 const URL_PAGINA = siteUrl("/exame-de-consciencia/");
 const IMAGEM_OG = mediaUrl("/img/logo/exame1200x630.png");
@@ -50,7 +49,7 @@ export const metadata = {
 
 export default function ExameDeConscienciaPage() {
   return (
-    <div className="qs-page">
+    <div className="qs-page qs-page--exame">
       <section className="qs-hero">
         <div className="qs-container">
           <div className="qs-hero__content">
@@ -65,7 +64,10 @@ export default function ExameDeConscienciaPage() {
           </div>
         </div>
 
-        <ShareButtons />
+        <ShareButtons
+          text="Prepare-se para confissão fazendo seu exame de consciência"
+          twitterText="Prepare-se para confissão fazendo seu exame de consciência."
+        />
       </section>
 
       <ExameInterativo />

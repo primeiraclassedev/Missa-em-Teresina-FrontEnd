@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getNoticiaPorId, limparHtml, truncarTexto } from "@/services/api";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
+import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 import "./detalhe_noticia.css";
 
 const DESCRICAO_PADRAO =
@@ -70,8 +71,19 @@ export async function generateMetadata({ params }) {
 function NoticiaFallback() {
   return (
     <div className="news-detail-page">
-      <div className="np-container np-container--narrow">
-        <p className="loading-state">Carregando notícia...</p>
+      <div
+        className="np-container np-container--narrow"
+        role="status"
+        aria-live="polite"
+        aria-label="Carregando notícia"
+      >
+        <div className="np-skeleton">
+          <Skeleton height="0.85rem" width="30%" />
+          <Skeleton height="2.4rem" width="92%" />
+          <Skeleton height="1rem" width="45%" />
+          <Skeleton height="320px" radius="var(--radius-xl)" />
+          <SkeletonText lines={6} />
+        </div>
       </div>
     </div>
   );

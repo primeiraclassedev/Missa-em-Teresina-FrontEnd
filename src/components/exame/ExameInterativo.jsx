@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { MANDAMENTOS, OPCOES_ULTIMA_CONFISSAO } from "@/data/exameData";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import ConfessionScript from "./ConfessionScript";
 
 const PECADO_OCULTO = {
@@ -14,6 +15,7 @@ export default function ExameInterativo() {
   const [openAccordions, setOpenAccordions] = useState(["ultima-confissao"]);
   const [lastTime, setLastTime] = useState(OPCOES_ULTIMA_CONFISSAO[0].value);
   const [checkedItems, setCheckedItems] = useState({});
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const toggleAccordion = (id) => {
     setOpenAccordions((prev) =>
@@ -43,34 +45,37 @@ Minha última confissão foi ${lastTime}.
 ${sinsList ? `${sinsList}\n\n` : ""}Estes são os pecados de que me lembro. Peço o perdão, a penitência e a absolvição de Deus.`;
   }, [lastTime, checkedItems]);
 
-  const handleClear = () => {
-    if (
-      window.confirm(
-        "Deseja limpar todas as marcações? Isso não pode ser desfeito."
-      )
-    ) {
-      setCheckedItems({});
-      setLastTime(OPCOES_ULTIMA_CONFISSAO[0].value);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+  const handleRequestClear = () => setConfirmOpen(true);
+
+  const handleConfirmClear = () => {
+    setCheckedItems({});
+    setLastTime(OPCOES_ULTIMA_CONFISSAO[0].value);
+    setConfirmOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const ultimaConfissaoAberta = openAccordions.includes("ultima-confissao");
 
   return (
     <>
       {/* SEÇÃO: ÚLTIMA CONFISSÃO */}
       <div
-        className={`accordion ${
-          openAccordions.includes("ultima-confissao") ? "active" : ""
-        }`}
+        className={`accordion ${ultimaConfissaoAberta ? "active" : ""}`}
       >
         <button
           type="button"
           className="accordion-header"
           onClick={() => toggleAccordion("ultima-confissao")}
+          aria-expanded={ultimaConfissaoAberta}
+          aria-controls="accordion-ultima-confissao"
         >
           Sobre a última confissão
         </button>
-        <div className="accordion-content">
+        <div
+          id="accordion-ultima-confissao"
+          className="accordion-content"
+          hidden={!ultimaConfissaoAberta}
+        >
           <div className="form-group">
             <label className="select-label" htmlFor="last-time">
               Quando ocorreu a sua última confissão?
@@ -105,6 +110,7 @@ ${sinsList ? `${sinsList}\n\n` : ""}Estes são os pecados de que me lembro. Peç
       {/* MANDAMENTOS */}
       {MANDAMENTOS.map((mandamento) => {
         const isOpen = openAccordions.includes(mandamento.id);
+        const contentId = `accordion-${mandamento.id}`;
 
         return (
           <div
@@ -115,10 +121,12 @@ ${sinsList ? `${sinsList}\n\n` : ""}Estes são os pecados de que me lembro. Peç
               type="button"
               className="accordion-header"
               onClick={() => toggleAccordion(mandamento.id)}
+              aria-expanded={isOpen}
+              aria-controls={contentId}
             >
               {mandamento.title}
             </button>
-            <div className="accordion-content">
+            <div id={contentId} className="accordion-content" hidden={!isOpen}>
               {mandamento.items.map((item) => (
                 <label key={item.id} className="checkbox-item">
                   <input
@@ -136,7 +144,17 @@ ${sinsList ? `${sinsList}\n\n` : ""}Estes são os pecados de que me lembro. Peç
       })}
 
       {/* ROTEIRO FINAL */}
-      <ConfessionScript scriptText={scriptText} onClear={handleClear} />
+      <ConfessionScript scriptText={scriptText} onClear={handleRequestClear} />
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Limpar todas as marcações?"
+        description="Isso apaga todas as opções marcadas e reinicia o roteiro da confissão. Essa ação não pode ser desfeita."
+        confirmLabel="Limpar tudo"
+        cancelLabel="Cancelar"
+        onConfirm={handleConfirmClear}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </>
   );
 }

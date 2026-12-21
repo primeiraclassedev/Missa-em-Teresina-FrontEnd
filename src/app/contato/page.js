@@ -1,4 +1,6 @@
 import ContatoForm from "@/components/contato/ContatoForm";
+import Alert from "@/components/ui/Alert";
+import Icon from "@/components/ui/Icon";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./contato.css";
 
@@ -67,26 +69,30 @@ export default function ContatoPage() {
               <div className="info-card-small">
                 <h3>Canais de apoio</h3>
                 <div className="c-item">
-                  <span className="c-icon">📧</span>
+                  <span className="c-icon" aria-hidden="true">
+                    <Icon name="mail" size={20} />
+                  </span>
                   <div>
                     <strong>E-mail</strong>
                     <p>contato@missaemteresina.com.br</p>
                   </div>
                 </div>
                 <div className="c-item">
-                  <span className="c-icon">📱</span>
+                  <span className="c-icon" aria-hidden="true">
+                    <Icon name="instagram" size={20} />
+                  </span>
                   <div>
                     <strong>Redes sociais</strong>
                     <p>@missaemteresina</p>
                   </div>
                 </div>
               </div>
-              <div className="info-alert">
+              <Alert variant="info">
                 <p>
                   <strong>Aviso:</strong> para atualizações de horários, informe
                   o nome da paróquia e o bairro.
                 </p>
-              </div>
+              </Alert>
             </div>
 
             <div className="form-container">

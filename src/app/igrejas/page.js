@@ -3,6 +3,10 @@ import { getIgrejas } from "@/services/api";
 import IgrejaCard from "@/components/igrejas/IgrejaCard";
 import IgrejasBusca from "@/components/igrejas/IgrejasBusca";
 import IgrejasPaginacao from "@/components/igrejas/IgrejasPaginacao";
+import SkeletonPage from "@/components/ui/SkeletonPage";
+import Alert from "@/components/ui/Alert";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./igrejas.css";
 
@@ -50,18 +54,6 @@ export const metadata = {
   },
 };
 
-function IgrejasFallback() {
-  return (
-    <div className="church-list-page">
-      <section className="church-grid-section section-padding">
-        <div className="container">
-          <p className="loading-state">Carregando igrejas...</p>
-        </div>
-      </section>
-    </div>
-  );
-}
-
 async function IgrejasConteudo({ searchParams }) {
   const params = await searchParams;
 
@@ -87,15 +79,15 @@ async function IgrejasConteudo({ searchParams }) {
 
   return (
     <div className="church-list-page">
-      <IgrejasBusca searchInicial={search} temLocalizacao={temLocalizacao} />
+      <IgrejasBusca
+        key={search}
+        searchInicial={search}
+        temLocalizacao={temLocalizacao}
+      />
 
       <section className="church-grid-section section-padding">
         <div className="container">
-          {erro && (
-            <div role="alert" className="form-alert alert-error">
-              {erro}
-            </div>
-          )}
+          {erro && <Alert variant="error">{erro}</Alert>}
 
           {results.length > 0 ? (
             <div className="church-app-grid">
@@ -105,9 +97,19 @@ async function IgrejasConteudo({ searchParams }) {
             </div>
           ) : (
             !erro && (
-              <p className="empty-state">
-                Nenhuma igreja encontrada para sua busca.
-              </p>
+              <EmptyState
+                icon={<Icon name="church" size={30} />}
+                title="Nenhuma igreja encontrada"
+                description={
+                  search
+                    ? `Não encontramos igrejas para a busca "${search}". Tente outro nome ou bairro, ou limpe a busca.`
+                    : "Nenhuma igreja encontrada para sua busca."
+                }
+                action={search ? "Limpar busca" : "Ver celebrações"}
+                actionHref={search ? "/igrejas/" : "/celebracoes/"}
+                secondaryAction={search ? "Ver celebrações" : "Voltar ao início"}
+                secondaryHref={search ? "/celebracoes/" : "/"}
+              />
             )
           )}
         </div>
@@ -128,7 +130,7 @@ async function IgrejasConteudo({ searchParams }) {
 
 export default function IgrejasPage({ searchParams }) {
   return (
-    <Suspense fallback={<IgrejasFallback />}>
+    <Suspense fallback={<SkeletonPage count={6} label="Carregando igrejas" />}>
       <IgrejasConteudo searchParams={searchParams} />
     </Suspense>
   );

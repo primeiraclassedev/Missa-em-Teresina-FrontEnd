@@ -18,7 +18,7 @@ export default function LiturgiaView({ liturgia, dataSelecionada = null, alerta 
   const dataIso = dataSelecionada || converterDataBrParaIso(liturgia?.data);
 
   return (
-    <div className="liturgia-page">
+    <div className="liturgia-page liturgia-page--liturgia">
       <LiturgiaHero
         dataTexto={liturgia?.data}
         dataIso={dataIso}

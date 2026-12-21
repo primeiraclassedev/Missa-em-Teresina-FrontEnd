@@ -5,6 +5,7 @@ import {
   getCategoriasOracoes,
   getOracoesPaginadas,
 } from "@/services/oracoes";
+import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "./oracoes.css";
 
@@ -80,9 +81,39 @@ async function OracoesConteudo({ searchParams }) {
   );
 }
 
+function OracoesFallback() {
+  return (
+    <div
+      className="lp-container lp-main-grid"
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando orações"
+    >
+      <div className="lp-content-column">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className="lp-prayer-card">
+            <Skeleton height="0.7rem" width="24%" />
+            <div style={{ height: 12 }} />
+            <Skeleton height="1.8rem" width="70%" />
+            <div style={{ height: 12 }} />
+            <Skeleton height="0.9rem" width="95%" />
+            <div style={{ height: 8 }} />
+            <Skeleton height="0.9rem" width="80%" />
+            <div style={{ height: 20 }} />
+            <Skeleton height="2.25rem" width="140px" radius="var(--radius-md)" />
+          </div>
+        ))}
+      </div>
+      <aside className="lp-sidebar" aria-hidden="true">
+        <SkeletonCard />
+      </aside>
+    </div>
+  );
+}
+
 export default function OracoesPage({ searchParams }) {
   return (
-    <div className="liturgia-page">
+    <div className="liturgia-page liturgia-page--oracoes">
       {/* SECTION HERO */}
       <section className="lp-hero">
         <div className="lp-container">
@@ -93,13 +124,7 @@ export default function OracoesPage({ searchParams }) {
         </div>
       </section>
 
-      <Suspense
-        fallback={
-          <div className="lp-container">
-            <p className="loading-state">Carregando orações...</p>
-          </div>
-        }
-      >
+      <Suspense fallback={<OracoesFallback />}>
         <OracoesConteudo searchParams={searchParams} />
       </Suspense>
     </div>

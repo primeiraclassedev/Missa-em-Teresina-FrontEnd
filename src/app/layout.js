@@ -4,16 +4,18 @@ import Footer from "@/components/Footer";
 import RegisterSW from "@/components/RegisterSW";
 import { IMAGEM_OG_PADRAO, THEME_COLOR, siteUrl } from "@/config/site";
 import "./globals.css";
+import "./redesign.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
 });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-playfair",
 });
 
@@ -81,17 +83,12 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-br" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable}`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-      </head>
       <body>
+        <a href="#conteudo" className="skip-link">
+          Pular para o conteúdo
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="conteudo">{children}</main>
         <Footer />
         <RegisterSW />
       </body>

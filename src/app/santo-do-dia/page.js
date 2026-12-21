@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import SantoDoDia from "@/components/santo/SantoDoDia";
 import { getSantoDoDia } from "@/services/api";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
+import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 import { siteUrl, mediaUrl } from "@/config/site";
 import "./santo_do_dia.css";
-import "./share-buttons.css";
 
 const URL_PAGINA = siteUrl("/santo-do-dia/");
 const IMAGEM_OG = mediaUrl("/img/logo/santo1200x630.png");
@@ -58,10 +60,13 @@ async function SantoConteudo({ searchParams }) {
   if (!santo) {
     return (
       <div className="lp-container">
-        <div className="empty-state">
-          <h2>Santo do dia não encontrado</h2>
-          <p>Não foi possível carregar as informações para a data selecionada.</p>
-        </div>
+        <EmptyState
+          icon={<Icon name="shield" size={28} />}
+          title="Santo do dia não encontrado"
+          description="Não foi possível carregar as informações para a data selecionada. Tente outra data ou volte para o santo de hoje."
+          action="Ver santo de hoje"
+          actionHref="/santo-do-dia/"
+        />
       </div>
     );
   }
@@ -69,15 +74,47 @@ async function SantoConteudo({ searchParams }) {
   return <SantoDoDia santo={santo} />;
 }
 
+function SantoFallback() {
+  return (
+    <div
+      className="liturgia-page liturgia-page--santo"
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando santo do dia"
+    >
+      <section className="lp-hero">
+        <div className="lp-container">
+          <div
+            style={{
+              maxWidth: 560,
+              margin: "0 auto",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 14,
+            }}
+          >
+            <Skeleton height="0.9rem" width="35%" />
+            <Skeleton height="2.5rem" width="70%" />
+          </div>
+        </div>
+      </section>
+      <div className="lp-container lp-main-grid">
+        <div className="lp-content-column">
+          <div className="lp-reading-section">
+            <Skeleton height="220px" radius="var(--radius-xl)" />
+            <div style={{ height: 20 }} />
+            <SkeletonText lines={5} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function SantoDoDiaPage({ searchParams }) {
   return (
-    <Suspense
-      fallback={
-        <div className="lp-container">
-          <p className="loading-state">Carregando santo do dia...</p>
-        </div>
-      }
-    >
+    <Suspense fallback={<SantoFallback />}>
       <SantoConteudo searchParams={searchParams} />
     </Suspense>
   );

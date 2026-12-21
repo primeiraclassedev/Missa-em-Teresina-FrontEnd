@@ -517,3 +517,441 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================================
+   REDESIGN VISUAL — Celebrações, Missas e Confissão
+   ========================================================================== */
+
+.pagina-celebracoes {
+    background: linear-gradient(180deg, #f7f2e8 0%, #f2eadc 100%);
+    padding-bottom: 5rem;
+}
+
+.cabecalho-celebracoes {
+    background:
+        radial-gradient(760px 360px at 82% 12%, rgba(226, 180, 74, 0.16), transparent 62%),
+        linear-gradient(150deg, #071421 0%, #0a1c2f 58%, #071421 100%);
+    padding: 68px 0 60px;
+    margin-bottom: 2.25rem;
+    box-shadow: none;
+    border-bottom: 1px solid rgba(226, 180, 74, 0.3);
+}
+
+.cabecalho-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    letter-spacing: 2.2px;
+    font-size: 0.72rem;
+    margin-bottom: 14px;
+}
+
+.cabecalho-etiqueta::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+}
+
+.cabecalho-celebracoes h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: #f8f3e9;
+    margin: 0 0 1rem;
+}
+
+.cabecalho-celebracoes p {
+    color: #a9b8c9;
+    opacity: 1;
+    line-height: 1.75;
+    max-width: 58ch;
+}
+
+.cabecalho-resumo {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(226, 180, 74, 0.28);
+    border-radius: 20px;
+    padding: 1.4rem 1.6rem;
+    backdrop-filter: blur(6px);
+}
+
+.cabecalho-resumo strong {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--accent);
+}
+
+.cabecalho-resumo span {
+    color: #a9b8c9;
+    letter-spacing: 1px;
+}
+
+.pagina-celebracoes .related-links {
+    margin: 0 0 1.75rem;
+    gap: 10px;
+}
+
+.painel-localizacao,
+.painel-filtros {
+    border: 1px solid #e8e0d3;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.painel-localizacao {
+    padding: 1.4rem 1.5rem;
+}
+
+.painel-localizacao-ativo {
+    border-color: rgba(226, 180, 74, 0.6);
+    background: linear-gradient(135deg, #ffffff 0%, #fbf7ee 100%);
+}
+
+.localizacao-icone {
+    border-radius: 50%;
+    background: rgba(226, 180, 74, 0.14);
+    color: var(--accent-strong);
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.painel-localizacao-ativo .localizacao-icone {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.localizacao-informacao strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 3px;
+}
+
+.localizacao-informacao p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.botao-localizacao {
+    border-radius: var(--radius-pill);
+}
+
+.painel-filtros {
+    padding: 1.75rem;
+}
+
+.titulo-filtros {
+    border-bottom: 1px solid #ece4d6;
+}
+
+.titulo-filtros > div > span {
+    display: block;
+    color: var(--accent-strong);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.titulo-filtros h2 {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.link-limpar {
+    color: var(--accent-strong);
+}
+
+.campo-filtro label {
+    color: var(--primary);
+    font-size: 0.72rem;
+    letter-spacing: 1.2px;
+}
+
+.campo-filtro select,
+.campo-filtro input[type="time"] {
+    background-color: #fdfbf7;
+    border: 1px solid #ddd2c0;
+    border-radius: 12px;
+    padding: 0.85rem 0.95rem;
+    color: var(--text-main);
+}
+
+.campo-filtro select:focus,
+.campo-filtro input:focus {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.acoes-filtros .ui-btn,
+.botao-filtrar,
+.botao-secundario {
+    border-radius: var(--radius-pill);
+}
+
+.botao-filtrar {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.botao-secundario {
+    background: transparent;
+    border: 1px solid rgba(7, 20, 33, 0.22);
+    color: var(--primary);
+}
+
+.status-localizacao {
+    margin: 0.75rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    min-height: 1.2em;
+}
+
+.status-localizacao.status-erro {
+    color: var(--error);
+}
+
+.cabecalho-resultados h2 {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.9rem;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+}
+
+.ordenacao-atual {
+    color: var(--text-secondary);
+}
+
+.grade-celebracoes {
+    gap: 1.75rem;
+}
+
+.cartao-celebracao {
+    border-radius: 22px;
+    border: 1px solid #e8e0d3;
+    box-shadow: var(--shadow-sm);
+    background: #ffffff;
+}
+
+.cartao-celebracao:hover {
+    transform: translateY(-5px);
+    border-color: rgba(226, 180, 74, 0.65);
+    box-shadow: var(--shadow-md);
+}
+
+.cartao-imagem {
+    background: #efe7d9;
+    overflow: hidden;
+}
+
+.cartao-imagem img {
+    transition: transform 0.45s ease;
+}
+
+.cartao-celebracao:hover .cartao-imagem img {
+    transform: scale(1.035);
+}
+
+.etiquetas-imagem {
+    bottom: 0.9rem;
+    left: 0.9rem;
+}
+
+.etiqueta-categoria,
+.etiqueta-data {
+    border-radius: var(--radius-pill);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.64rem;
+    letter-spacing: 1px;
+}
+
+.etiqueta-categoria {
+    background: rgba(7, 20, 33, 0.9);
+    color: #ffffff;
+}
+
+.etiqueta-data {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.imagem-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #efe7d9, #f7f2e8);
+    color: var(--accent-strong);
+}
+
+.imagem-placeholder small {
+    color: var(--text-secondary);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 0 12px;
+}
+
+.cartao-conteudo {
+    padding: 1.5rem 1.5rem 1.6rem;
+}
+
+.horario-celebracao {
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+}
+
+.horario-icone {
+    color: var(--accent-strong);
+    display: inline-flex;
+}
+
+.horario-celebracao strong {
+    font-family: var(--serif);
+    font-size: 1.85rem;
+    color: var(--primary);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.horario-celebracao span:not(.horario-icone) {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+.cartao-celebracao h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    line-height: 1.22;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.nome-igreja {
+    color: var(--accent-strong);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.recorrencia {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.informacoes-igreja {
+    border-top: 1px solid #ece4d6;
+}
+
+.informacao-item {
+    color: var(--text-secondary);
+    align-items: flex-start;
+}
+
+.informacao-item svg {
+    color: var(--accent-strong);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.informacao-item p {
+    margin: 0;
+}
+
+.destaque-distancia {
+    background: rgba(226, 180, 74, 0.12);
+    border-radius: 14px;
+    padding: 0.7rem 0.85rem;
+    color: var(--primary);
+}
+
+.acoes-cartao {
+    gap: 0.6rem;
+}
+
+.acoes-cartao .ui-btn,
+.botao-detalhes,
+.botao-mapa,
+.botao-whatsapp {
+    border-radius: var(--radius-pill);
+}
+
+.paginacao {
+    margin-top: 3.25rem;
+}
+
+.paginacao-link {
+    border-radius: var(--radius-pill);
+    border-color: #ddd2c0;
+}
+
+.paginacao-item-ativo .paginacao-link {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.faq-section {
+    margin: 3rem 0 0;
+    padding: 2rem;
+    background: #ffffff;
+    border: 1px solid #e8e0d3;
+    border-radius: 24px;
+}
+
+.faq-section h2 {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.faq-item {
+    padding: 1.1rem 0;
+    border-top: 1px solid #ece4d6;
+    margin-top: 0;
+}
+
+.faq-item h3 {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+}
+
+.faq-item p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .cabecalho-celebracoes {
+        padding: 52px 0 46px;
+    }
+
+    .painel-filtros {
+        padding: 1.35rem;
+    }
+
+    .grade-celebracoes {
+        gap: 1.35rem;
+    }
+
+    .faq-section {
+        padding: 1.5rem;
+    }
+}

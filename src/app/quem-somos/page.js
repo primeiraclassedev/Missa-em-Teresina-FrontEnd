@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 import "./quem_somos.css";
 
 const URL_PAGINA = siteUrl("/quem-somos/");
@@ -48,7 +49,7 @@ export const metadata = {
 
 export default function QuemSomosPage() {
   return (
-    <div className="qs-page">
+    <div className="qs-page qs-page--quem-somos">
       {/* SEÇÃO HERO */}
       <section className="qs-hero">
         <div className="qs-container">
@@ -124,7 +125,9 @@ export default function QuemSomosPage() {
 
             <div className="qs-visual-block">
               <div className="qs-symbol-card">
-                <div className="qs-symbol-card__icon">✨</div>
+                <div className="qs-symbol-card__icon" aria-hidden="true">
+                  <Icon name="sparkles" size={26} />
+                </div>
                 <p className="qs-symbol-card__text">
                   Nascemos para conectar o coração do fiel ao altar mais
                   próximo, utilizando a tecnologia para transformar a busca pela
@@ -195,7 +198,9 @@ export default function QuemSomosPage() {
           </div>
           <div className="qs-features-grid">
             <div className="qs-feature-card">
-              <div className="qs-feature-card__icon">📍</div>
+              <div className="qs-feature-card__icon" aria-hidden="true">
+                <Icon name="mapPin" size={24} />
+              </div>
               <h3 className="qs-feature-card__title">Proximidade</h3>
               <p className="qs-feature-card__text">
                 Utilizamos geolocalização para mostrar as igrejas que estão ao
@@ -203,7 +208,9 @@ export default function QuemSomosPage() {
               </p>
             </div>
             <div className="qs-feature-card">
-              <div className="qs-feature-card__icon">🕒</div>
+              <div className="qs-feature-card__icon" aria-hidden="true">
+                <Icon name="clock" size={24} />
+              </div>
               <h3 className="qs-feature-card__title">Atualização</h3>
               <p className="qs-feature-card__text">
                 Busca constante pela veracidade dos horários de missas e
@@ -211,7 +218,9 @@ export default function QuemSomosPage() {
               </p>
             </div>
             <div className="qs-feature-card">
-              <div className="qs-feature-card__icon">💎</div>
+              <div className="qs-feature-card__icon" aria-hidden="true">
+                <Icon name="heart" size={24} />
+              </div>
               <h3 className="qs-feature-card__title">100% Gratuito</h3>
               <p className="qs-feature-card__text">
                 Acesso livre para todos os fiéis, sem anúncios intrusivos ou
@@ -219,7 +228,9 @@ export default function QuemSomosPage() {
               </p>
             </div>
             <div className="qs-feature-card">
-              <div className="qs-feature-card__icon">📱</div>
+              <div className="qs-feature-card__icon" aria-hidden="true">
+                <Icon name="checkCircle" size={24} />
+              </div>
               <h3 className="qs-feature-card__title">Fácil de usar</h3>
               <p className="qs-feature-card__text">
                 Interface intuitiva pensada para todas as idades e dispositivos.
@@ -236,9 +247,9 @@ export default function QuemSomosPage() {
             <h2 className="qs-cta-box__title">
               Pronto para celebrar sua fé?
             </h2>
-            <Link href="/celebracoes" className="qs-btn-gold">
+            <Button href="/celebracoes/" size="lg">
               Encontrar Missas agora
-            </Link>
+            </Button>
           </div>
         </div>
       </section>

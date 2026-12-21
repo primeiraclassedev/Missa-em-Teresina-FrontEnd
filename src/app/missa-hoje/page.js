@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { canonicalUrl } from "@/config/site";
 import CelebracoesIntencao, { hojeEmTeresina } from "@/components/celebracoes/CelebracoesIntencao";
+import SkeletonPage from "@/components/ui/SkeletonPage";
 
 export async function generateMetadata({ searchParams }) {
   await connection(); // title com a data de hoje, por requisição
@@ -46,5 +47,9 @@ async function Conteudo({ searchParams }) {
 }
 
 export default function MissaHojePage({ searchParams }) {
-  return <Suspense fallback={<p className="loading-state">Carregando missas de hoje...</p>}><Conteudo searchParams={searchParams} /></Suspense>;
+  return (
+    <Suspense fallback={<SkeletonPage count={6} label="Carregando missas de hoje" />}>
+      <Conteudo searchParams={searchParams} />
+    </Suspense>
+  );
 }

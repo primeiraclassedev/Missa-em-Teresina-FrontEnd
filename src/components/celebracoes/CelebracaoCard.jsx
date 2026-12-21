@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { mediaUrl } from "@/config/site";
+import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 
 export default function CelebracaoCard({ celebracao, hojeIso }) {
   const igreja = celebracao?.igreja || {};
@@ -37,16 +39,16 @@ export default function CelebracaoCard({ celebracao, hojeIso }) {
           />
         ) : (
           <div className="imagem-placeholder">
-            <span aria-hidden="true">✦</span>
+            <Icon name="church" size={40} aria-hidden="true" />
             <small>{igreja.nome || "Igreja"}</small>
           </div>
         )}
 
         <div className="etiquetas-imagem">
-          <span className="etiqueta-categoria">
+          <Badge variant="primary">
             {celebracao.categoria_display || celebracao.categoria}
-          </span>
-          {ehHoje && <span className="etiqueta-data">Hoje</span>}
+          </Badge>
+          {ehHoje && <Badge variant="accent">Hoje</Badge>}
         </div>
       </div>
 
@@ -54,7 +56,7 @@ export default function CelebracaoCard({ celebracao, hojeIso }) {
       <div className="cartao-conteudo">
         <div className="horario-celebracao">
           <span className="horario-icone" aria-hidden="true">
-            ◷
+            <Icon name="clock" size={22} />
           </span>
           <div>
             <strong>{celebracao.horario_inicio || "--:--"}</strong>
@@ -72,7 +74,7 @@ export default function CelebracaoCard({ celebracao, hojeIso }) {
         {/* Informações */}
         <div className="informacoes-igreja">
           <div className="informacao-item">
-            <span aria-hidden="true">⌖</span>
+            <Icon name="mapPin" size={18} aria-hidden="true" />
             <p>
               {igreja.endereco}
               <br />
@@ -83,7 +85,7 @@ export default function CelebracaoCard({ celebracao, hojeIso }) {
 
           {distanciaFormatada && (
             <div className="informacao-item destaque-distancia">
-              <span aria-hidden="true">➜</span>
+              <Icon name="navigation" size={18} aria-hidden="true" />
               <p>
                 Aproximadamente <strong>{distanciaFormatada}</strong> de você
               </p>
@@ -93,23 +95,25 @@ export default function CelebracaoCard({ celebracao, hojeIso }) {
 
         {/* Botões */}
         <div className="acoes-cartao">
-          <Link
+          <Button
             href={`/igrejas/${igreja.slug}`}
-            className="botao-detalhes"
+            variant="secondary"
+            size="sm"
+            icon={<Icon name="church" size={16} />}
           >
             Ver igreja
-          </Link>
+          </Button>
 
           {mapaUrl && (
-            <a
+            <Button
               href={mapaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="botao-mapa"
+              external
+              size="sm"
+              icon={<Icon name="mapPin" size={16} />}
               aria-label="Abrir localização da igreja no Google Maps"
             >
               Ver mapa
-            </a>
+            </Button>
           )}
         </div>
       </div>

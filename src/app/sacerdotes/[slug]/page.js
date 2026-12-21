@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSacerdotePorSlug } from "@/services/api";
-import CompartilharSacerdote from "@/components/sacerdotes/CompartilharSacerdote";
 import { siteUrl, mediaUrl, IMAGEM_OG_PADRAO } from "@/config/site";
+import Badge from "@/components/ui/Badge";
+import Icon from "@/components/ui/Icon";
+import ShareButtons from "@/components/ui/ShareButtons";
+import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 import "./padre.css";
-import "./share-buttons.css";
 
 const IMAGEM_PADRAO_IGREJA = mediaUrl("/img/logo_missa_em_teresina.png");
 
@@ -88,9 +90,35 @@ export async function generateMetadata({ params }) {
 
 function SacerdoteFallback() {
   return (
-    <section className="clerigo-details section-padding">
+    <section
+      className="clerigo-details section-padding"
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando informações do sacerdote"
+    >
       <div className="container">
-        <p className="loading-state">Carregando informações do sacerdote...</p>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            marginBottom: 32,
+          }}
+        >
+          <Skeleton height="0.85rem" width="18%" />
+          <Skeleton height="2.4rem" width="55%" />
+          <Skeleton height="1rem" width="40%" />
+        </div>
+        <div className="clerigo-grid">
+          <aside className="clerigo-sidebar">
+            <Skeleton height="360px" radius="var(--radius-xl)" />
+          </aside>
+          <div className="clerigo-main-content">
+            <Skeleton height="220px" radius="var(--radius-xl)" />
+            <div style={{ height: 20 }} />
+            <SkeletonText lines={5} />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -154,7 +182,9 @@ async function SacerdoteConteudo({ params }) {
           <div className="container">
             <div className="clerigo-hero-wrapper">
               <div className="clerigo-hero-content">
-                <span className="clerigo-badge">{badgeOrdem}</span>
+                <Badge variant="accent" className="clerigo-badge">
+                  {badgeOrdem}
+                </Badge>
 
                 <h1 className="clerigo-full-name">{sacerdote.nome}</h1>
 
@@ -167,11 +197,16 @@ async function SacerdoteConteudo({ params }) {
 
                 {sacerdote.oficio && (
                   <p className="clerigo-tagline">
-                    <i className="fa-solid fa-briefcase"></i> {sacerdote.oficio}
+                    <Icon name="briefcase" size={16} /> {sacerdote.oficio}
                   </p>
                 )}
 
-                <CompartilharSacerdote nomeSacerdote={sacerdote.nome} />
+                <div id="igreja">
+                  <ShareButtons
+                    text={`Conheça ${sacerdote.nome}`}
+                    twitterText={`Conheça ${sacerdote.nome}.`}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -193,11 +228,8 @@ async function SacerdoteConteudo({ params }) {
                       />
                     ) : (
                       <div className="profile-img-placeholder">
-                      <i
-                        className="fa-solid fa-user"
-                        aria-hidden="true"
-                      ></i>
-                    </div>
+                        <Icon name="user" size={40} aria-hidden="true" />
+                      </div>
                     )}
                   </div>
 
@@ -239,8 +271,9 @@ async function SacerdoteConteudo({ params }) {
                           rel="noopener noreferrer"
                           className="social-icon instagram"
                           title="Instagram"
+                          aria-label="Instagram (abre em nova aba)"
                         >
-                          <i className="fa-brands fa-instagram"></i>
+                          <Icon name="instagram" size={18} />
                         </a>
                       )}
 
@@ -251,8 +284,9 @@ async function SacerdoteConteudo({ params }) {
                           rel="noopener noreferrer"
                           className="social-icon facebook"
                           title="Facebook"
+                          aria-label="Facebook (abre em nova aba)"
                         >
-                          <i className="fa-brands fa-facebook-f"></i>
+                          <Icon name="facebook" size={18} />
                         </a>
                       )}
 
@@ -263,8 +297,9 @@ async function SacerdoteConteudo({ params }) {
                           rel="noopener noreferrer"
                           className="social-icon youtube"
                           title="YouTube"
+                          aria-label="YouTube (abre em nova aba)"
                         >
-                          <i className="fa-brands fa-youtube"></i>
+                          <Icon name="youtube" size={18} />
                         </a>
                       )}
 
@@ -273,8 +308,9 @@ async function SacerdoteConteudo({ params }) {
                           href={`mailto:${sacerdote.email}`}
                           className="social-icon mail"
                           title="E-mail"
+                          aria-label="Enviar e-mail"
                         >
-                          <i className="fa-solid fa-envelope"></i>
+                          <Icon name="mail" size={18} />
                         </a>
                       )}
                     </div>
@@ -300,7 +336,7 @@ async function SacerdoteConteudo({ params }) {
                 <div className="sacramental-grid">
                   {dataNascFormatada && (
                     <div className="sacramental-card">
-                      <i className="fa-solid fa-cake-candles"></i>
+                      <Icon name="cake" size={22} aria-hidden="true" />
                       <div>
                         <strong>Nascimento</strong>
                         <span>{dataNascFormatada}</span>
@@ -310,7 +346,7 @@ async function SacerdoteConteudo({ params }) {
 
                   {ordDiaconalFormatada && (
                     <div className="sacramental-card">
-                      <i className="fa-solid fa-cross"></i>
+                      <Icon name="cross" size={22} aria-hidden="true" />
                       <div>
                         <strong>Ord. Diaconal</strong>
                         <span>{ordDiaconalFormatada}</span>
@@ -320,7 +356,7 @@ async function SacerdoteConteudo({ params }) {
 
                   {ordPresbiteralFormatada && (
                     <div className="sacramental-card">
-                      <i className="fa-solid fa-hands-praying"></i>
+                      <Icon name="praying" size={22} aria-hidden="true" />
                       <div>
                         <strong>Ord. Presbiteral</strong>
                         <span>{ordPresbiteralFormatada}</span>
@@ -330,7 +366,7 @@ async function SacerdoteConteudo({ params }) {
 
                   {ordEpiscopalFormatada && (
                     <div className="sacramental-card">
-                      <i className="fa-solid fa-crown"></i>
+                      <Icon name="crown" size={22} aria-hidden="true" />
                       <div>
                         <strong>Ord. Episcopal</strong>
                         <span>{ordEpiscopalFormatada}</span>
@@ -369,7 +405,7 @@ async function SacerdoteConteudo({ params }) {
                                 <h3 className="church-title">{igreja.nome}</h3>
                                 <span className="btn-link">
                                   Ver Horários{" "}
-                                  <i className="fa-solid fa-arrow-right"></i>
+                                  <Icon name="arrowRight" size={14} />
                                 </span>
                               </div>
                             </Link>

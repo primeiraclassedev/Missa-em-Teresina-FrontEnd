@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOracaoPorSlug, getTodasOracoes, gerarResumo } from "@/services/oracoes";
 import { siteUrl } from "@/config/site";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 import "../oracoes.css";
 
 export function generateStaticParams() {
@@ -36,7 +37,7 @@ export default async function OracaoDetalhePage({ params }) {
   }
 
   return (
-    <div className="liturgia-page">
+    <div className="liturgia-page liturgia-page--oracao">
       <section className="lp-hero">
         <div className="lp-container">
           <div className="lp-hero-content">
@@ -54,9 +55,13 @@ export default async function OracaoDetalhePage({ params }) {
             </div>
 
             <div className="content-actions">
-              <Link href="/oracoes" className="lp-btn-rezar">
-                <i className="fas fa-chevron-left" /> Voltar para Orações
-              </Link>
+              <Button
+                href="/oracoes/"
+                variant="secondary"
+                icon={<Icon name="chevronLeft" size={16} />}
+              >
+                Voltar para Orações
+              </Button>
             </div>
           </section>
         </article>
