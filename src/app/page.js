@@ -22,7 +22,10 @@ export default function HomePage() {
       <Suspense fallback={<ProximasMissas missas={[]} />}>
         <ProximasMissasConteudo />
       </Suspense>
-      <AboutSection />
+
+      <Suspense fallback={null}>
+        <AboutSection />
+      </Suspense>
       <ContactSection />
     </>
   );
