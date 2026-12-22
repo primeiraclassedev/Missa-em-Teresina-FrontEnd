@@ -68,7 +68,7 @@ export const IMAGEM_PADRAO = "/img/logo_missa_em_teresina.png";
 export const IMAGEM_PADRAO_NOTICIA = "/img/igreja-placeholder.webp";
 
 /** Imagem padrão de Open Graph/Twitter. */
-export const IMAGEM_OG_PADRAO = `${MEDIA_BASE_URL}/img/logo/logo_1200x630.png`;
+export const IMAGEM_OG_PADRAO = `${SITE_URL}/img/logo/logo_1200x630.png`;
 
 /** Monta uma URL absoluta do site a partir de um caminho. */
 export function siteUrl(caminho = "/") {
