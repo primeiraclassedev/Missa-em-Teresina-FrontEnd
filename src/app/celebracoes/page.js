@@ -13,9 +13,9 @@ import "./lista_celebracoes.css";
 const URL_PAGINA = siteUrl("/celebracoes/");
 
 export const metadata = {
-  title: "Celebrações - Missa em Teresina",
+  title: "Próximas celebrações em Teresina: missas, novenas e adoração | Missa em Teresina",
   description:
-    "Confira as próximas celebrações nas igrejas de Teresina; tem filtragem por dia, bairro, horário e categoria.",
+    "Missas, novenas, adoração e confissões nas igrejas de Teresina (PI), com filtro por dia, bairro, horário e categoria. Veja a próxima celebração perto de você.",
   keywords: [
     "arquidiocese de teresina",
     "missas em teresina",
@@ -29,9 +29,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Celebrações - Missa em Teresina",
+    title: "Próximas celebrações em Teresina: missas, novenas e adoração | Missa em Teresina",
     description:
-      "Confira as próximas celebrações nas igrejas de Teresina; tem filtragem por dia, bairro, horário e categoria.",
+      "Missas, novenas, adoração e confissões nas igrejas de Teresina (PI), com filtro por dia, bairro, horário e categoria. Veja a próxima celebração perto de você.",
     url: URL_PAGINA,
     locale: "pt_BR",
     images: [
@@ -46,9 +46,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Celebrações - Missa em Teresina",
+    title: "Próximas celebrações em Teresina: missas, novenas e adoração | Missa em Teresina",
     description:
-      "Confira as próximas celebrações nas igrejas de Teresina; tem filtragem por dia, bairro, horário e categoria.",
+      "Missas, novenas, adoração e confissões nas igrejas de Teresina (PI), com filtro por dia, bairro, horário e categoria. Veja a próxima celebração perto de você.",
     images: [IMAGEM_OG_PADRAO],
   },
 };

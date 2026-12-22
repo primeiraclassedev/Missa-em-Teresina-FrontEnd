@@ -11,9 +11,9 @@ import { siteUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import "../igrejas/igrejas.css";
 
 export const metadata = {
-  title: "Sacerdotes em Teresina - Missa em Teresina",
+  title: "Padres e sacerdotes de Teresina: onde celebram | Missa em Teresina",
   description:
-    "Encontre a lista de Sacerdotes de Teresina, informações e confira as comunidades em que eles celebram.",
+    "Lista de padres e sacerdotes da Arquidiocese de Teresina, com as paróquias e comunidades onde cada um celebra missa.",
   keywords: [
     "sacerdotes em teresina",
     "padres de teresina",
@@ -28,9 +28,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Sacerdotes em Teresina - Missa em Teresina",
+    title: "Padres e sacerdotes de Teresina: onde celebram | Missa em Teresina",
     description:
-      "Encontre a lista de Sacerdotes de Teresina, informações e confira as comunidades em que eles celebram.",
+      "Lista de padres e sacerdotes da Arquidiocese de Teresina, com as paróquias e comunidades onde cada um celebra missa.",
     url: siteUrl("/sacerdotes/"),
     locale: "pt_BR",
     images: [
@@ -45,9 +45,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Sacerdotes em Teresina - Missa em Teresina",
+    title: "Padres e sacerdotes de Teresina: onde celebram | Missa em Teresina",
     description:
-      "Encontre a lista de Sacerdotes de Teresina, informações e confira as comunidades em que eles celebram.",
+      "Lista de padres e sacerdotes da Arquidiocese de Teresina, com as paróquias e comunidades onde cada um celebra missa.",
     images: [IMAGEM_OG_PADRAO],
   },
 };

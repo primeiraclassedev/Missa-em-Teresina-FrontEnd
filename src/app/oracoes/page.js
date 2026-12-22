@@ -12,9 +12,9 @@ import "./oracoes.css";
 const URL_PAGINA = siteUrl("/oracoes/");
 
 export const metadata = {
-  title: "Orações - Missa em Teresina",
+  title: "Orações católicas para rezar todos os dias | Missa em Teresina",
   description:
-    "Encontre orações diárias, preces e reflexões católicas em Teresina. Acesse nossa coleção de orações para momentos de fé e devoção.",
+    "Mais de 110 orações católicas: jaculatórias, orações de comunhão, ao Espírito Santo e a Nossa Senhora, para rezar em casa ou antes da missa.",
   keywords: [
     "orações",
     "preces",
@@ -29,9 +29,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Orações - Missa em Teresina",
+    title: "Orações católicas para rezar todos os dias | Missa em Teresina",
     description:
-      "Encontre orações diárias, preces e reflexões católicas em Teresina. Acesse nossa coleção de orações para momentos de fé e devoção.",
+      "Mais de 110 orações católicas: jaculatórias, orações de comunhão, ao Espírito Santo e a Nossa Senhora, para rezar em casa ou antes da missa.",
     url: URL_PAGINA,
     locale: "pt_BR",
     images: [
@@ -46,9 +46,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Orações - Missa em Teresina",
+    title: "Orações católicas para rezar todos os dias | Missa em Teresina",
     description:
-      "Encontre orações diárias, preces e reflexões católicas em Teresina. Acesse nossa coleção de orações para momentos de fé e devoção.",
+      "Mais de 110 orações católicas: jaculatórias, orações de comunhão, ao Espírito Santo e a Nossa Senhora, para rezar em casa ou antes da missa.",
     images: [IMAGEM_OG_PADRAO],
   },
 };

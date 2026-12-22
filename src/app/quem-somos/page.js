@@ -6,9 +6,9 @@ import "./quem_somos.css";
 const URL_PAGINA = siteUrl("/quem-somos/");
 
 export const metadata = {
-  title: "Quem Somos - Missa em Teresina",
+  title: "Quem somos: o guia de horários de missa de Teresina | Missa em Teresina",
   description:
-    "Saiba mais sobre a missa em Teresina e nossa comunidade católica.",
+    "O Missa em Teresina reúne horários de missas, confissões e celebrações de mais de 240 igrejas da capital piauiense, para você encontrar a celebração mais perto.",
   keywords: [
     "missa em teresina",
     "igrejas em teresina",
@@ -23,9 +23,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Quem Somos - Missa em Teresina",
+    title: "Quem somos: o guia de horários de missa de Teresina | Missa em Teresina",
     description:
-      "Saiba mais sobre a missa em Teresina e nossa comunidade católica.",
+      "O Missa em Teresina reúne horários de missas, confissões e celebrações de mais de 240 igrejas da capital piauiense, para você encontrar a celebração mais perto.",
     url: URL_PAGINA,
     locale: "pt_BR",
     images: [
@@ -40,9 +40,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Quem Somos - Missa em Teresina",
+    title: "Quem somos: o guia de horários de missa de Teresina | Missa em Teresina",
     description:
-      "Saiba mais sobre a missa em Teresina e nossa comunidade católica.",
+      "O Missa em Teresina reúne horários de missas, confissões e celebrações de mais de 240 igrejas da capital piauiense, para você encontrar a celebração mais perto.",
     images: [IMAGEM_OG_PADRAO],
   },
 };

@@ -14,9 +14,9 @@ const ITENS_POR_PAGINA = 10;
 const URL_PAGINA = siteUrl("/igrejas/");
 
 export const metadata = {
-  title: "Igrejas em Teresina - Missa em Teresina",
+  title: "Igrejas católicas em Teresina: endereços e horários de missa | Missa em Teresina",
   description:
-    "Encontre horários de missas, igrejas, confissões e celebrações católicas em Teresina.",
+    "Mais de 240 igrejas, paróquias e capelas católicas em Teresina (PI) com endereço, bairro, telefone e horários de missa. Encontre a igreja mais perto de você.",
   keywords: [
     "missa em teresina",
     "horários de missa",
@@ -30,9 +30,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Igrejas em Teresina - Missa em Teresina",
+    title: "Igrejas católicas em Teresina: endereços e horários de missa | Missa em Teresina",
     description:
-      "Encontre horários de missas, igrejas, confissões e celebrações católicas em Teresina.",
+      "Mais de 240 igrejas, paróquias e capelas católicas em Teresina (PI) com endereço, bairro, telefone e horários de missa. Encontre a igreja mais perto de você.",
     url: URL_PAGINA,
     locale: "pt_BR",
     images: [
@@ -47,9 +47,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Igrejas em Teresina - Missa em Teresina",
+    title: "Igrejas católicas em Teresina: endereços e horários de missa | Missa em Teresina",
     description:
-      "Encontre horários de missas, igrejas, confissões e celebrações católicas em Teresina.",
+      "Mais de 240 igrejas, paróquias e capelas católicas em Teresina (PI) com endereço, bairro, telefone e horários de missa. Encontre a igreja mais perto de você.",
     images: [IMAGEM_OG_PADRAO],
   },
 };

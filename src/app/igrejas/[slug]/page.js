@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getIgrejaPorSlug, getCelebracoesPorIgreja } from "@/services/api";
+import { getIgrejaPorSlug, getCelebracoesPorIgreja, getIgrejas } from "@/services/api";
 import { siteUrl, mediaUrl, IMAGEM_OG_PADRAO } from "@/config/site";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -76,8 +76,9 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const titulo = `${igreja.nome} - Missa em Teresina`;
-  const descricao = `Veja horários de missas, endereço, localização e informações da ${igreja.nome} em ${igreja.cidade || "Teresina"}.`;
+  const bairro = igreja.bairro ? ` (${igreja.bairro})` : "";
+  const titulo = `${igreja.nome}${bairro}: horários de missa | Missa em Teresina`;
+  const descricao = `Horários de missa e celebrações da ${igreja.nome}${igreja.bairro ? `, no bairro ${igreja.bairro}` : ""}, em ${igreja.cidade || "Teresina"} (PI). Endereço, telefone, como chegar e padres responsáveis.`;
   const canonicalUrl = siteUrl(`/igrejas/${igreja.slug}/`);
   const imagemOg = mediaUrl(igreja.imagem_url) || IMAGEM_OG_PADRAO;
 
@@ -167,6 +168,24 @@ async function IgrejaConteudo({ params }) {
 
   const gruposCelebracoes = agruparCelebracoes(celebracoes);
 
+  // Igrejas próximas (links internos + ajuda quem não achou horário aqui)
+  let igrejasProximas = [];
+  if (igreja.latitude != null && igreja.longitude != null) {
+    const { results } = await getIgrejas({
+      latitude: igreja.latitude,
+      longitude: igreja.longitude,
+    });
+    igrejasProximas = results
+      .filter((i) => i.slug !== igreja.slug)
+      .slice(0, 4);
+  }
+
+  const missasDomingo = celebracoes
+    .filter((c) => c.dia === "domingo" && (c.categoria || "").includes("missa"))
+    .map((c) => formatarHorario(c.horario_inicio))
+    .filter(Boolean);
+  const horariosDomingo = [...new Set(missasDomingo)].sort();
+
   const tipoLabel = igreja.paroquia
     ? "Paróquia"
     : igreja.capela
@@ -214,6 +233,19 @@ async function IgrejaConteudo({ params }) {
         }
       : {}),
     ...(igreja.telefone ? { telephone: igreja.telefone } : {}),
+    ...([igreja.instagram_url, igreja.facebook, igreja.youtube].filter(Boolean).length
+      ? { sameAs: [igreja.instagram_url, igreja.facebook, igreja.youtube].filter(Boolean) }
+      : {}),
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: siteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Igrejas em Teresina", item: siteUrl("/igrejas/") },
+      { "@type": "ListItem", position: 3, name: igreja.nome, item: siteUrl(`/igrejas/${igreja.slug}/`) },
+    ],
   };
 
   const heroStyle = imagemUrl
@@ -227,6 +259,10 @@ async function IgrejaConteudo({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
       {/* HERO DA IGREJA */}
@@ -272,6 +308,17 @@ async function IgrejaConteudo({ params }) {
       {/* DETALHES DA IGREJA */}
       <section className="church-details section-padding">
         <div className="container">
+          <p className="church-intro">
+            A {igreja.nome} fica {igreja.endereco ? `na ${igreja.endereco}` : "em Teresina"}
+            {igreja.bairro ? `, no bairro ${igreja.bairro}` : ""}, em {igreja.cidade || "Teresina"} (PI).
+            {horariosDomingo.length > 0
+              ? ` Aos domingos, as missas são às ${horariosDomingo.join(", ")}.`
+              : ""}{" "}
+            Confira abaixo os horários de missas e celebrações da semana, os
+            padres responsáveis e como chegar. Os horários podem mudar em
+            festas e feriados; em caso de dúvida, confirme com a paróquia
+            {igreja.telefone ? ` pelo telefone ${igreja.telefone}` : ""}.
+          </p>
           <div className="church-main-grid">
             {/* COLUNA ESQUERDA: INFORMAÇÕES E REDES */}
             <div className="church-info-column">
@@ -499,6 +546,29 @@ async function IgrejaConteudo({ params }) {
               </div>
             </div>
           </div>
+
+          {igrejasProximas.length > 0 && (
+            <div className="church-nearby">
+              <h2>Igrejas próximas</h2>
+              <ul>
+                {igrejasProximas.map((proxima) => (
+                  <li key={proxima.slug}>
+                    <Link href={`/igrejas/${proxima.slug}/`}>
+                      {proxima.nome}
+                      {proxima.bairro ? ` — ${proxima.bairro}` : ""}
+                    </Link>
+                    {proxima.distancia_km != null
+                      ? ` (${proxima.distancia_km.toFixed(1).replace(".", ",")} km)`
+                      : ""}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Veja também as <Link href="/missa-hoje/">missas de hoje em Teresina</Link>{" "}
+                e as <Link href="/missa-domingo/">missas de domingo</Link> em toda a cidade.
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </>

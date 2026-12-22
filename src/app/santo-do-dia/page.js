@@ -11,9 +11,9 @@ const URL_PAGINA = siteUrl("/santo-do-dia/");
 const IMAGEM_OG = mediaUrl("/img/logo/santo1200x630.png");
 
 export const metadata = {
-  title: "Santo do Dia - Missa em Teresina",
+  title: "Santo do dia de hoje: história e oração | Missa em Teresina",
   description:
-    "Descubra o Santo do Dia e acompanhe as celebrações católicas em Teresina. Encontre informações sobre a vida dos santos e suas festividades.",
+    "Quem é o santo de hoje no calendário católico: história, virtudes e oração do santo celebrado neste dia.",
   keywords: [
     "santo do dia",
     "santos católicos",
@@ -27,9 +27,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Santo do Dia - Missa em Teresina",
+    title: "Santo do dia de hoje: história e oração | Missa em Teresina",
     description:
-      "Descubra o Santo do Dia e acompanhe as celebrações católicas em Teresina. Encontre informações sobre a vida dos santos e suas festividades.",
+      "Quem é o santo de hoje no calendário católico: história, virtudes e oração do santo celebrado neste dia.",
     url: URL_PAGINA,
     locale: "pt_BR",
     images: [
@@ -44,9 +44,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Santo do Dia - Missa em Teresina",
+    title: "Santo do dia de hoje: história e oração | Missa em Teresina",
     description:
-      "Descubra o Santo do Dia e acompanhe as celebrações católicas em Teresina. Encontre informações sobre a vida dos santos e suas festividades.",
+      "Quem é o santo de hoje no calendário católico: história, virtudes e oração do santo celebrado neste dia.",
     images: [IMAGEM_OG],
   },
 };

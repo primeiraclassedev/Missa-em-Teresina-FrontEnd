@@ -11,9 +11,9 @@ const URL_PAGINA = siteUrl("/liturgia/");
 const IMAGEM_OG = mediaUrl("/img/logo/liturgia1200x630.png");
 
 export const metadata = {
-  title: "Liturgia Diária - Missa em Teresina",
+  title: "Liturgia diária de hoje: leituras, salmo e Evangelho | Missa em Teresina",
   description:
-    "Confira as leituras do dia durante as celebrações; acompanhe o Evangelho, as orações e o salmo da liturgia diária em Teresina.",
+    "Liturgia de hoje completa: primeira leitura, salmo responsorial e Evangelho do dia, para acompanhar a missa em Teresina ou rezar em casa.",
   keywords: [
     "liturgia do dia",
     "liturgia diária",
@@ -29,9 +29,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Missa em Teresina",
-    title: "Liturgia Diária - Missa em Teresina",
+    title: "Liturgia diária de hoje: leituras, salmo e Evangelho | Missa em Teresina",
     description:
-      "Confira as leituras do dia durante as celebrações; acompanhe o Evangelho, as orações e o salmo da liturgia diária em Teresina.",
+      "Liturgia de hoje completa: primeira leitura, salmo responsorial e Evangelho do dia, para acompanhar a missa em Teresina ou rezar em casa.",
     url: URL_PAGINA,
     locale: "pt_BR",
     images: [
@@ -46,9 +46,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@missaemteresina",
-    title: "Liturgia Diária - Missa em Teresina",
+    title: "Liturgia diária de hoje: leituras, salmo e Evangelho | Missa em Teresina",
     description:
-      "Confira as leituras do dia durante as celebrações; acompanhe o Evangelho, as orações e o salmo da liturgia diária em Teresina.",
+      "Liturgia de hoje completa: primeira leitura, salmo responsorial e Evangelho do dia, para acompanhar a missa em Teresina ou rezar em casa.",
     images: [IMAGEM_OG],
   },
 };
